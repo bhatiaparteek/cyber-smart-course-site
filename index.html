@@ -36,27 +36,28 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 </section>
 
 <main>
-<div id="done" hidden><strong>✅ You are registered — Episode 1 is unlocked.</strong> Start with the <a href="lab.html"><strong>Episode 1 Lab: Operation Digital Shield</strong></a>, and <a href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1">subscribe on YouTube</a> so you do not miss each weekly unlock. Episodes 2–10 unlock on their dates below.</div>
+<div id="done" hidden><strong>✅ You are registered.</strong> Start by watching the <a href="https://youtu.be/TfSFC8uFu6A"><strong>Episode 1 premiere video</strong></a> (26 December 2026, 7:00 PM IST). Please watch the Episode 1 videos first — the lab comes after watching, so you can do it with full understanding. Also <a href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1">subscribe on YouTube</a> so you do not miss each weekly unlock. Episodes 2–10 unlock on their dates below.</div>
 
 <h2>How it works</h2>
 <div class="grid steps">
 <div class="card"><b>1 · Check the contents</b><p>Every episode, session, tool and lab is listed openly on this page — no surprises.</p></div>
 <div class="card"><b>2 · Register free</b><p>One free registration covers the full series, labs and certificate eligibility.</p></div>
-<div class="card"><b>3 · Unlock weekly</b><p>Episode 1 unlocks on registration. A new episode unlocks every Friday from 15 January 2027.</p></div>
+<div class="card"><b>3 · Watch first, then lab</b><p>Watch the Episode 1 premiere video first. Do the lab only after watching the videos. A new episode unlocks every Friday from 15 January 2027.</p></div>
 <div class="card"><b>4 · Earn certificates</b><p>Score 70+ out of 100 in each episode lab to earn its certificate of completion.</p></div>
 </div>
 
 <h2 id="contents">Course contents — 10 episodes</h2>
 <p class="note">🔒 Locked items open for registered students on the unlock date shown. Outlines for later episodes may be refined before they unlock; the topics, labs and 100-mark pattern stay as shown.</p>
 
-<article class="ep" id="ep1"><div class="ep-head"><span class="ep-num">Episode 1</span><div><h3>Cybersecurity Foundations</h3><p class="meta">Premiere 26 Dec 2026 · Course access unlocks on registration</p></div><span class="lock" data-lock>🔒 Locked — register free</span></div>
+<article class="ep" id="ep1"><div class="ep-head"><span class="ep-num">Episode 1</span><div><h3>Cybersecurity Foundations</h3><p class="meta">Premiere 26 Dec 2026, 7:00 PM IST · Watch the videos first, then do the lab</p></div><span class="lock" data-lock>🔒 Locked — register free</span></div>
 <ul>
 <li><strong>Session 1:</strong> Is cybersecurity a good career in the AI era? Rahul's phishing near-miss, the CIA triad, threat vs vulnerability vs risk vs control.</li>
 <li><strong>Session 2:</strong> AI for cybersecurity — logs and anomaly detection, false positives, voice cloning, prompt injection, SHA-256 fingerprints, SOC careers.</li>
 <li><strong>Tools:</strong> Jigsaw phishing check, CyberChef (SHA-256), Diffchecker.</li>
 </ul>
-<div class="lab"><strong>Lab: Operation Digital Shield</strong> — 7 investigation missions · 100 marks · certificate at 70+.<br>
-<a class="btn" href="lab.html" data-unlock-link aria-disabled="true">🔒 Episode 1 Lab — register to unlock</a></div>
+<div class="lab"><strong>▶ Start here: Episode 1 premiere video</strong><br>
+<a class="btn" href="https://youtu.be/TfSFC8uFu6A">Watch Episode 1 premiere</a><br>
+<span class="note">Please watch the Episode 1 videos first. The Episode 1 lab (Operation Digital Shield — 7 investigation missions · 100 marks · certificate at 70+) comes after watching, so every mission makes sense.</span></div>
 </article>
 
 <article class="ep"><div class="ep-head"><span class="ep-num">Episode 2</span><div><h3>Phishing Investigation</h3><p class="meta">Unlocks Friday 22 January 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
@@ -147,7 +148,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <label>Country<input name="country" required autocomplete="country-name"></label>
 <label>Preferred language<select name="language"><option>English</option><option>Hindi</option><option>Both</option></select></label>
 <label><input type="checkbox" required style="width:auto"> I agree to receive course updates by email.</label><br><br>
-<button class="submit" type="submit">Register free &amp; unlock Episode 1</button></form>
+<button class="submit" type="submit">Register free</button></form>
 <p class="note">Already registered (for example on another device)? <button class="linkbtn" type="button" id="already">Unlock on this device</button></p>
 </div>
 
@@ -172,16 +173,8 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
     document.getElementById('done').hidden=false;
     var lock=document.querySelector('[data-lock]');
     if(lock){lock.textContent='🔓 Unlocked for you';lock.classList.add('open')}
-    var link=document.querySelector('[data-unlock-link]');
-    if(link){link.removeAttribute('aria-disabled');link.textContent='▶ Open Episode 1 Lab — Operation Digital Shield'}
-    document.querySelectorAll('[data-register-cta]').forEach(function(a){a.textContent='▶ Go to Episode 1';a.href='#ep1'});
+    document.querySelectorAll('[data-register-cta]').forEach(function(a){a.textContent='▶ Watch Episode 1 premiere';a.href='https://youtu.be/TfSFC8uFu6A'});
   }
-  // Locked lab link sends visitors to registration instead of the lab.
-  document.querySelectorAll('[data-unlock-link]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      if(!isRegistered()){e.preventDefault();document.getElementById('register').scrollIntoView({behavior:'smooth'})}
-    });
-  });
   document.getElementById('reg').addEventListener('submit',setRegistered);
   document.getElementById('already').addEventListener('click',function(){setRegistered();applyUnlock();document.getElementById('contents').scrollIntoView({behavior:'smooth'})});
   if(new URLSearchParams(location.search).get('registered'))setRegistered();
