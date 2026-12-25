@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operation Digital Shield • Cyber Smart Lab 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#182f43;background:#f2f5f7;overflow-wrap:anywhere}
+:root{--teal:#006c60;--edge:#d3dfe3;--navy:#10283c}
+main{max-width:1320px;margin:auto;display:grid;grid-template-columns:285px minmax(0,1fr)}
+aside{background:var(--navy);color:white;padding:30px 20px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{letter-spacing:.15em;font-weight:850;font-size:19px}.brand span{color:#7ae7c7}
+small,.kicker{font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+aside small,aside p{color:#bcd2dd}aside p{font-size:14px}
+nav button{display:flex;width:100%;align-items:center;gap:10px;padding:14px 8px;text-align:left;background:none;font-size:14px;color:#dee8ef;border:1px solid transparent}
+nav button[aria-current=step]{background:#23465b;border-color:#5e8998;color:white}
+nav b{font:13px monospace;color:#88eacb}nav span{margin-left:auto;font-size:12px}
+progress{width:100%;accent-color:#66e2bc;height:9px}
+.workspace{padding:clamp(16px,3vw,44px);min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3{line-height:1.18;letter-spacing:-.025em;margin:10px 0}h1{font-size:clamp(29px,4vw,44px)}h2{font-size:clamp(23px,3vw,32px)}h3{font-size:19px}
+p{margin:10px 0}section,details,article{background:white;border:1px solid var(--edge);border-radius:14px;padding:clamp(16px,2.4vw,28px);margin:16px 0}
+details{padding:14px 18px}summary{cursor:pointer;color:var(--teal);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stats div,.evidence{padding:16px;background:#e9f5f1;border-radius:10px}.stats b{display:block;font-size:26px}.stats div{font-size:14px}
+button,.link{display:inline-block;cursor:pointer;background:var(--teal);font:inherit;font-weight:650;color:white;border:0;padding:11px 16px;border-radius:8px;text-decoration:none}
+button:hover,.link:hover{filter:brightness(1.14)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #df8c25;outline-offset:3px}
+.secondary{background:#e8eff2;color:var(--navy)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+label{display:block;font-weight:650;margin-top:18px}input,textarea,select{width:100%;font:inherit;padding:11px;background:#fbfcfd;color:inherit;border:1px solid #9cb2bf;border-radius:7px;margin-top:6px;min-width:0;white-space:normal}
+textarea{min-height:118px}code,pre{font:15px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#122d40;color:#aaf1d7;padding:16px;border-radius:8px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--edge)}th{background:#e8eff2}td:first-child{font-weight:700}.scroll{overflow:auto}.scroll table{min-width:500px}
+.feedback{color:#8b4610;font-weight:600;margin-top:6px}.pass{color:var(--teal)}.note{color:#425d70;font-size:14px}
+footer{font-size:14px;padding:22px 0;color:#506679}.check{font-weight:450}.check input{width:auto;accent-color:var(--teal);margin-right:8px}
+#paper{display:none}
+@media(max-width:850px){main{display:block}aside{position:static;height:auto;padding:16px}aside p,aside progress,aside small{display:none}nav{display:flex;overflow:auto;margin-top:10px}nav button{width:auto;white-space:nowrap;padding:8px}.stats div{padding:10px;font-size:12px}.stats b{font-size:19px}}
+@media print{main{display:none}#paper{display:block;background:white;color:black;white-space:pre-wrap;font:12pt/1.5 system-ui}body{background:white}}
+</style>
+</head>
+<body><div id="gate" style="position:fixed;inset:0;background:#10283c;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1>Cyber Smart — Episode 1 Lab</h1><p>Operation Digital Shield · 7 missions · 100 marks · certificate at 70+</p><p>For registered students — please watch the Episode 1 videos first, then do this lab.</p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://youtu.be/TfSFC8uFu6A" target="_blank">▶ Watch Episode 1 premiere video</a></p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank">Subscribe on YouTube</a></p><p><a style="color:#ffd166" href="index.html#register">Register free</a></p><button onclick="localStorage.setItem('cyber-lab-unlocked','1');document.getElementById('gate').remove()" style="background:#006c60;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer">I have watched the Episode 1 videos — Start Lab</button><p style="opacity:.8">Honest note: YouTube does not let websites verify subscriptions.</p></div></div><script>if(localStorage.getItem('cyber-lab-unlocked'))document.getElementById('gate').remove()</script>
+<main>
+<aside><div class="brand">CYBER <span>SMART</span></div><small>Practical lab · Module 01</small>
+<p id="progressText"></p><progress max="7" id="progress" aria-label="Missions reviewed"></progress>
+<nav id="nav" aria-label="Missions"></nav>
+<p>Learn &amp; Feel Labs<br>Prof. Parteek Bhatia</p></aside>
+<div class="workspace">
+<header><div class="kicker">Case CS-01　/　University help desk</div><span class="note" id="save"></span></header>
+<h1>Operation Digital Shield</h1>
+<p>Rahul sees <b>82</b> on the university portal and <b>92</b> in an emailed result. His account also triggered a late-night alert. Which facts can you verify, and which questions still need an answer?</p>
+<div class="stats"><div>Automatic<b id="auto"></b></div><div>Self-assessment<b id="self"></b></div><div>Practice total<b id="total"></b></div></div>
+<details id="brief" open><summary>Start here · 40–50 minutes · How grading works</summary>
+<p>Work through the seven missions in order. Open the linked tools in separate tabs, then return here. Every record in this case is fictional. Use sample data only.</p>
+<p><b>90 automatic points.</b> Missions 1–6 each contain checks worth 5 points apiece. Select Check answers for feedback. Revise and retry as needed. Editing a checked mission clears its score until you recheck it. The latest checked answers count.</p>
+<p><b>10 self-assessed points.</b> Write your report and evaluate it with five criteria worth 2 points each. Select Confirm self-assessment to add the points to your practice total. You can finish and save the report independently.</p>
+<p>Jigsaw is a warm-up. The lab grades your answers to its own case questions. No external quiz score or AI account is required. If a tool is unavailable, use the built-in alternatives.</p>
+<label>Analyst name or alias for your report<input id="name" maxlength="65" placeholder="Example: Analyst 07"></label>
+<p class="note">Progress is saved in this browser when local storage is available. Download a copy before switching devices. Use Clear progress on a shared computer after exporting.</p>
+<button class="secondary" id="clear">Clear progress</button></details>
+<section id="mission" aria-label="Active mission"></section>
+<div id="status" role="status" aria-live="polite"></div>
+<footer>Cyber Smart · Master Cybersecurity with AI<br>Created by Prof. Parteek Bhatia · Learn &amp; Feel Labs</footer>
+</div></main>
+<pre id="paper"></pre>
+<script>
+const get=id=>document.getElementById(id);
+const hashes=['17b8c863d0ce412c9ddd73b3ae1caecd54c4bcf840ddef054814e33014d61bdc','106108704b94a6fb53a78cfc7d656ec49a5eceef81d83bd654eff67dd42aba2c'];
+const records=['Rahul|CS|82','Rahul|CS|92'];
+const events=[
+ ['L01','09:12','Rahul','Usual phone · successful sign-in'],
+ ['L02','10:06','Mira','Recovery email updated'],
+ ['L03','15:20','Rahul','Result viewed on usual phone'],
+ ['L04','23:48','Rahul','New laptop · different city · successful sign-in'],
+ ['L05','23:50','Mira','Result downloaded'],
+ ['L06','23:52','Rahul','Recovery email updated'],
+ ['L07','23:55','Rahul','Security notification issued']
+];
+const tasks=[
+{
+ title:'Phishing practice',heading:'Which messages need verification?',time:7,
+ body:`<p>Start with three simulated messages in Jigsaw. Use <b>Take the quiz</b>, a fictional name and <code>rahul@example.com</code>. Before each choice, inspect the sender and hover over or long-press the destination. Compare your prediction with the explanation.</p>
+<a class="link" target="_blank" rel="noopener" href="https://phishingquiz.withgoogle.com/">Open Jigsaw ↗</a>
+<h3>Apply the technique to three campus messages</h3>
+<p>These independent cases also work as your offline practice. The university uses <code>campus.example</code> and its subdomains. All addresses here are fictional.</p>
+<div class="evidence"><b>A · Library</b><p>“Your book is due tomorrow. Check your account in the library app.” No link or request for private data.</p>
+<b>B · IT desk</b><p>“Send your one-time login code in a reply to keep your mailbox.”</p>
+<b>C · Student services</b><p>The displayed destination is portal.campus.example. The link preview shows portal.campus.example.other.example.</p></div>`,
+ hint:'A legitimate-looking label can conceal a different destination. Read domain names from right to left. Consider what each sender asks you to do.',
+ q:[
+ ['Which message requests a secret?',['A','B','C'],1,'A one-time login code is a secret.'],
+ ['Which message has conflicting destinations?',['C','A','B'],0,'Compare the visible label with the destination preview.'],
+ ['How should you handle A?',['Reply with account details','Declare it verified from the wording','Check the due date in the known library app'],2,'A routine message can still be checked independently.']]
+},
+{
+ title:'Email evidence',heading:'Trace the reply destination',time:5,
+ body:`<p>Rahul forwards the disputed email. Open its delivery details. <b>From</b> identifies the claimed sender. <b>Reply-To</b> tells the mail client where a reply should go.</p>
+<article><small>Inbox　 /　 08:10 · Next morning</small><h3>Updated semester result</h3>
+<p>Results Office &lt;notice@campus.example&gt;</p>
+<details><summary>Show delivery details</summary><code>From: notice@campus.example<br>To: rahul@campus.example<br>Reply-To: help@grade-review.example<br>Attachment: result.txt</code></details>
+<p>“Your revised result is attached. Reply today to accept the revision.”</p></article>`,
+ hint:'Look at the domain after @ in each address. A different reply destination warrants verification. It cannot identify the author by itself.',
+ q:[
+ ['Enter the exact Reply-To domain without the @ sign.',null,'grade-review.example','Expand delivery details and copy only the domain.'],
+ ['What does the difference establish?',['The registrar approved 92','Replies go to another domain','The sender’s identity is proven'],1,'Compare the two domains before attributing the message.'],
+ ['Choose the safest verification step.',['Contact the registrar through its published channel','Reply directly to the message','Accept the mark because the sender name matches'],0,'Choose a channel independent of the disputed email.']]
+},
+{
+ title:'SHA-256 integrity',heading:'Fingerprint the two record extracts',time:8,
+ body:`<p>A SHA-256 digest is a 64-character hexadecimal fingerprint of input bytes. A is a trusted registrar extract. B is the emailed extract. We are checking these exact single lines, including separators, without a trailing newline.</p>
+<p>Open each preconfigured CyberChef recipe. Confirm the Input matches the line here. Copy the complete Output into its corresponding box. If you see an empty recipe, add SHA2 with 256 bits and paste the exact line into Input.</p>
+${records.map((r,i)=>`<pre>${r}</pre><a class="link" target="_blank" rel="noopener" href="https://gchq.github.io/CyberChef/#recipe=SHA2(256,64,160)&amp;input=${btoa(r).replace(/=/g,'')}">Run ${i?'B · Attachment':'A · Registrar'} ↗</a>`).join('')}
+<details><summary>Local fallback and repeat experiment</summary><p>Type either record here. Hash it, then add a single space and run it again. Observe how exact formatting affects the output.</p><input aria-label="Local hash input" id="sample" value="Rahul|CS|82"><div class="actions"><button id="digest">Compute SHA-256</button></div><code id="computed"></code></details>`,
+ hint:'A newline or extra space will change the digest. A mismatch says nothing about who edited a record.',
+ q:[
+ ['A · Registrar SHA-256',null,hashes[0],'Check the 82 extract and remove trailing spaces in CyberChef.'],
+ ['B · Attachment SHA-256',null,hashes[1],'Check the 92 extract and copy all 64 characters.'],
+ ['What can the two different hashes establish?',['The portal database changed','Rahul edited the email','The two input byte sequences differ'],2,'The comparison covers only the input extracts.'],
+ ['Which CIA triad property are you testing directly?',['Integrity','Availability','Confidentiality'],0,'This check concerns whether data has changed.']]
+},
+{
+ title:'Record comparison',heading:'Locate the exact difference',time:4,
+ body:`<p>The hash tells you whether the records differ. A text comparison helps locate the difference. Paste A and B into the original and changed text boxes in Diffchecker and run the comparison, or expand the local comparison below.</p>
+<pre>Rahul|CS|82</pre><pre>Rahul|CS|92</pre>
+<a class="link" href="https://www.diffchecker.com/" target="_blank" rel="noopener">Open Diffchecker ↗</a>
+<details><summary>Compare characters locally</summary>${records.map(r=>'<pre>'+Array.from(r,(c,i)=>records[0][i]===records[1][i]?c:'<mark>'+c+'</mark>').join('')+'</pre>').join('')}</details>
+<p>The fields are student, subject and mark. Count individual characters, including the separators.</p>`,
+ hint:'Compare the tens and units digits separately. Calculate the signed difference as B minus A.',
+ q:[['How many character positions differ? Enter a number.',null,'1','Count only positions containing different characters.'],['How many marks higher is B than A? Enter a number.',null,'10','Subtract the original mark from the emailed mark.']]
+},
+{
+ title:'Account timeline',heading:'Reconstruct the late-night alert',time:7,
+ body:`<p>Filter the event log to Rahul. Identify the successful sign-in from the unfamiliar device and the next account change. All times are local on the same day. L numbers identify event rows.</p>
+<label>Account filter<select id="filter"><option>All accounts</option><option>Rahul</option><option>Mira</option></select></label>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Time</th><th>Account</th><th>Event</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>Read the verified call record</summary><p>The help desk called Rahul using his registered number. He denied the late login and the recovery email change. He had checked his marks that afternoon.</p></details>`,
+ hint:'Correlate events on the same account. A different city alone can have innocent explanations. Check the verified call record.',
+ q:[['Which event IDs identify the sign-in and recovery change?',['L01 and L02','L04 and L06','L04 and L05'],1,'Both records must belong to Rahul and describe the two relevant actions.'],
+ ['Minutes between those two events',null,'4','Subtract the sign-in time from the recovery change time.'],
+ ['What should happen to the account alert?',['Dismiss it because the login succeeded','Change the official mark','Escalate the suspected account compromise and preserve the evidence'],2,'Read the verified call and correlate it with the account history.']]
+},
+{
+ title:'AI review',heading:'Audit the AI’s conclusion',time:6,
+ body:`<p>Read the draft below as if you were responsible for signing the incident report. Compare each claim with the messages, extracts and account log.</p>
+<div class="evidence"><small>Simulated AI draft</small><p>“The login proves that an attacker changed Rahul’s official mark to 92. The different hashes confirm a database breach. The registrar should immediately reverse the change.”</p></div>
+<details><summary>Optional · Compare with ChatGPT or Gemini</summary><p>Copy this fictional prompt into your preferred assistant. Compare its response to the same evidence. The checks below refer to the supplied draft.</p>
+<p>Act as an analyst. A registrar extract says 82 and an emailed extract says 92. Their hashes differ. A new device signed in at 23:48 and the recovery email changed at 23:52. The student denied both actions on a verified call. Separate facts from hypotheses. What should be escalated? Which records would establish whether the official mark changed?</p></details>`,
+ hint:'Treat the identity alert and the disputed grade as separate questions. Look for direct evidence of a grade edit.',
+ q:[['Which statement is supported?',['The recovery email changed after the sign-in','The login caused a grade edit','The official mark was revised to 92'],0,'Read the event types in the account log.'],
+ ['Which source could show an authorized grade revision?',['The email subject','The city of the login','The registrar’s grade history and approval log'],2,'Check the system that records grade changes and authorizations.'],
+ ['Rahul instead confirms travel and the login, with no recovery changes. What remains?',['The attachment becomes authentic','Verify the grade discrepancy independently','The portal must have been breached'],1,'Resolving one question does not establish the source of the attachment.']]
+},
+{title:'Case report',heading:'Write your incident report',time:6,q:[]}
+];
+const rubric=[
+ 'I identified the reply destination and gave an independent way to verify the email.',
+ 'I compared both marks and explained the limits of the hash evidence.',
+ 'I cited the two relevant event IDs, times and Rahul’s verified statement.',
+ 'I explained the account response and corrected an unsupported AI claim.',
+ 'I requested a specific registrar record and explained what it could establish.'
+];
+const key='cybersmart.cs01.v1';
+let state={page:0,alias:'',answers:{},checked:{},note:'',criteria:[]};
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));get('save').textContent='Saved on this device'}
+ catch{get('save').textContent='Session only · Export before closing'}
+}
+function value(i,j){return state.answers[i+'-'+j]||''}
+function correct(i,j){
+ const [,options,answer]=tasks[i].q[j];
+ const v=value(i,j).trim().toLowerCase();
+ return options?v===String(answer):v===answer;
+}
+function points(i){
+ if(i===6)return reviewed(6)?state.criteria.filter(Boolean).length*2:0;
+ return state.checked[i]?tasks[i].q.filter((q,j)=>correct(i,j)).length*5:0;
+}
+function max(i){return i===6?10:tasks[i].q.length*5}
+function auto(){return tasks.slice(0,6).reduce((sum,t,i)=>sum+points(i),0)}
+function reviewed(i){return i===6?state.note.trim()&&state.checked[6]:state.checked[i]}
+function update(){
+ const n=tasks.filter((_,i)=>reviewed(i)).length;
+ get('progressText').textContent=n+' of 7 missions reviewed';
+ get('progress').value=n;
+ get('auto').textContent=auto()+'/90';
+ get('self').textContent=reviewed(6)?points(6)+'/10':'Pending';
+ get('total').textContent=auto()+points(6)+'/100';
+ tasks.forEach((t,i)=>get('mark'+i).textContent=(reviewed(i)?points(i):'–')+'/'+max(i));
+ save();
+}
+function feedback(){
+ const i=state.page;
+ tasks[i].q.forEach((q,j)=>{
+  const out=get('f'+j);
+  const ok=correct(i,j);
+  out.className=ok?'feedback pass':'feedback';
+  out.textContent=state.checked[i]?(ok?'5/5 · Correct':'0/5 · '+q[3]):'';
+ });
+}
+function render(){
+ const i=state.page,t=tasks[i];
+ get('status').textContent='';
+ get('nav').innerHTML=tasks.map((task,k)=>`<button ${k===i?'aria-current="step"':''}><b>0${k+1}</b>${task.title}<span id="mark${k}"></span></button>`).join('');
+ Array.from(get('nav').children).forEach((button,k)=>button.onclick=()=>go(k));
+ get('mission').innerHTML=`<small>Mission 0${i+1}　 /　 ${t.time} min　 /　 ${max(i)} points</small><h2 tabindex="-1" id="heading">${t.heading}</h2>`+
+ (i===6?reportForm():t.body+`<details><summary>Need a hint?</summary><p>${t.hint}</p></details><h3>Evidence checks · 5 points each</h3>`+
+ t.q.map(([label,options],j)=>`<label>${label}${options?'<select id="q'+j+'"><option value="">Choose an answer</option>'+options.map((o,k)=>'<option value="'+k+'">'+o+'</option>').join('')+'</select>':'<input id="q'+j+'" autocomplete="off" spellcheck="false" maxlength="100">'}</label><div id="f${j}"></div>`).join('')+
+ '<div class="actions"><button id="check">Check answers</button><button class="secondary" id="next">Next mission →</button></div>');
+ if(i===6){bindReport();update();return}
+ t.q.forEach((q,j)=>{
+  const input=get('q'+j);
+  input.value=value(i,j);
+  input.oninput=()=>{
+   state.answers[i+'-'+j]=input.value;
+   state.checked[i]=false;
+   get('status').textContent='Answers changed. Check this mission again to update your score.';
+   feedback();update();
+  };
+ });
+ get('check').onclick=()=>{
+  const missing=t.q.findIndex((q,j)=>!value(i,j).trim());
+  if(missing>=0){get('status').textContent='Complete each check before scoring.';get('q'+missing).focus();return}
+  state.checked[i]=true;
+  feedback();update();
+  get('status').textContent='Mission score '+points(i)+'/'+max(i)+' · '+(points(i)===max(i)?'Ready for the next mission.':'Review the hints above and retry.');
+ };
+ get('next').onclick=()=>go(i+1);
+ if(i===2)get('digest').onclick=async()=>{
+  try{
+   const bytes=new TextEncoder().encode(get('sample').value);
+   const result=await crypto.subtle.digest('SHA-256',bytes);
+   get('computed').textContent=Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,'0')).join('');
+  }catch{get('computed').textContent='Local hashing unavailable in this browser. Use the CyberChef links.'}
+ };
+ if(i===4){
+  const filter=get('filter');
+  filter.onchange=()=>get('rows').innerHTML=events.filter(row=>!filter.selectedIndex||row[2]===filter.value).map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('');
+  filter.onchange();
+ }
+ feedback();update();
+}
+function go(i){
+ state.page=i;get('brief').open=false;render();
+ get('heading').focus({preventScroll:true});
+ get('mission').scrollIntoView({block:'start'});
+}
+function reportForm(){
+ return `<p>Imagine the next analyst is taking over Rahul’s case. Write a short note that helps them decide what to do about the account and how to verify the disputed mark.</p>
+ <details><summary>Review your evidence from Missions 1–6</summary>
+ ${tasks.slice(0,6).map((t,i)=>'<h3>'+t.title+'</h3>'+t.q.map((q,j)=>'<p>'+q[0]+'</p><div class="evidence" id="answer'+i+'-'+j+'"></div>').join('')).join('')}</details>
+ <h3>1 · Summarize the case</h3>
+ <ol><li><b>What happened?</b> Compare the portal and email marks. Where would an email reply go? How would you verify the message independently?</li>
+ <li><b>What can you prove?</b> Describe the hash result. Cite the two account events by ID and time. What did Rahul say on the verified call?</li>
+ <li><b>What should happen next?</b> Explain how to handle the account alert, which AI claim goes beyond the evidence, and what record the registrar should check.</li></ol>
+ <details><summary>Need a starting sentence?</summary><p>“The university portal showed ___, while the emailed result showed ___. The two SHA-256 hashes tell us ___, but the cause remains ___.”</p></details>
+ <label>Incident report<textarea id="note" rows="8" aria-describedby="count" placeholder="Write your findings here in your own words."></textarea></label>
+ <div id="count" class="note"></div>
+ <h3>2 · Check your own work</h3>
+ <p>For each statement, find the sentence in your report that supports it. Tick the box if you covered every part. Each tick earns 2 points. For example, three ticks earn 6/10. You decide which criteria you met.</p>
+ ${rubric.map((text,j)=>'<label class="check"><input type="checkbox" id="c'+j+'">'+text+'</label>').join('')}
+ <p id="preview" class="evidence"></p>
+ <div class="actions"><button id="confirm">Confirm self-assessment</button></div>
+ <p class="note">Editing your report or checklist pauses these points until you confirm again.</p>
+ <h3>3 · Save your report</h3>
+ <p id="ready" role="status" class="evidence"></p>
+ <div class="actions"><button id="download">Download draft</button><button id="print" class="secondary">Print / Save PDF</button></div>
+ <p class="note">Your file includes your report, answers, scores and checklist. Save it for your portfolio. You can finish the lab with any score.</p>`;
+}
+function complete(){return tasks.every((t,i)=>reviewed(i))}
+function report(){
+ const lines=['CYBER SMART   /   OPERATION DIGITAL SHIELD   /   CS-01',complete()?'Completed practice report':'Draft · Pending work', 'Analyst: '+(state.alias.trim()||'Anonymous'),new Date().toISOString(),
+ 'Automatic: '+auto()+'/90   Self-assessed: '+(reviewed(6)?points(6)+'/10':'pending')+'   Practice total: '+(auto()+points(6))+'/100','',state.note||'Report pending'];
+ tasks.forEach((task,i)=>{
+  lines.push('',task.title+' · '+(reviewed(i)?points(i)+'/'+max(i):'Pending'));
+  task.q.forEach(([label,options],j)=>{
+   const v=value(i,j);
+   lines.push(label,(options?options[v]:v)||'Unanswered',reviewed(i)?(correct(i,j)?'5/5':'0/5'):'Unchecked');
+  });
+ });
+ rubric.forEach((line,j)=>lines.push((reviewed(6)?(state.criteria[j]?'[2] ':'[0] '):'[Pending] ')+line));
+ lines.push('','Prof. Parteek Bhatia · Learn & Feel Labs');
+ return lines.join('\n');
+}
+function bindReport(){
+ tasks.slice(0,6).forEach((task,i)=>task.q.forEach((q,j)=>{
+  const v=value(i,j);
+  const answer=q[1]?q[1][v]:v;
+  const status=reviewed(i)?(correct(i,j)?'Correct':'Revisit this answer'):'Unchecked';
+  get('answer'+i+'-'+j).textContent=(answer||'Unanswered')+' · '+status;
+ }));
+ const note=get('note');
+ note.value=state.note;
+ function refresh(){
+  update();
+  const words=state.note.trim()?state.note.trim().split(/\s+/).length:0;
+  const advice=words>150?'Try cutting '+(words-150)+' words for clarity.':words<100?'Aim for 100–150 words.':'Within the suggested range.';
+  get('count').textContent=words+' words · '+advice+' Length does not affect your score.';
+  const ticks=state.criteria.filter(Boolean).length;
+  get('preview').textContent=(reviewed(6)?'Confirmed':'Proposed')+' · '+ticks+' of 5 criteria · '+ticks*2+'/10 points';
+  get('confirm').disabled=Boolean(reviewed(6));
+  get('confirm').textContent=reviewed(6)?'Self-assessment confirmed ✓':'Confirm self-assessment';
+  const pending=tasks.slice(0,6).map((t,i)=>reviewed(i)?'':String(i+1)).filter(Boolean);
+  const steps=[];
+  if(pending.length)steps.push('Check your answers in Mission '+pending.join(', ')+'.');
+  if(!words)steps.push('Write your report.');
+  if(!reviewed(6))steps.push('Review the checklist and select Confirm self-assessment.');
+  get('ready').textContent=complete()?'Complete · 7 of 7 missions reviewed · '+(auto()+points(6))+'/100. Your report is ready to save.':'Draft · '+steps.join(' ');
+  get('download').textContent=complete()?'Download completed report':'Download draft';
+ }
+ note.oninput=()=>{state.note=note.value;state.checked[6]=false;refresh()};
+ rubric.forEach((r,j)=>{
+  const box=get('c'+j);
+  box.checked=!!state.criteria[j];
+  box.onchange=()=>{state.criteria[j]=box.checked;state.checked[6]=false;refresh()};
+ });
+ get('confirm').onclick=()=>{
+  if(!state.note.trim()){note.focus();refresh();return}
+  state.checked[6]=true;refresh();
+ };
+ get('download').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([report()],{type:'text/plain;charset=utf-8'}));
+  a.download='Cyber_Smart_CS01'+(complete()?'':'_Draft')+'.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ };
+ get('print').onclick=()=>{get('paper').textContent=report();window.print()};
+ refresh();
+}
+get('name').value=state.alias;
+get('name').oninput=e=>{state.alias=e.target.value;save()};
+get('clear').onclick=()=>{
+ if(confirm('Clear this case, including your answers and notes, on this device?')){
+  state={page:0,alias:'',answers:{},checked:{},note:'',criteria:[]};
+  get('name').value='';get('paper').textContent='';render();
+ }
+};
+render();
+</script>
+<script>
+/* Registration gate: course access unlocks after free registration on the course page. */
+(function(){
+  var ok=false; try{ok=localStorage.getItem('cyber-registered')==='1'}catch(e){}
+  if(ok) return;
+  var d=document.createElement('div');
+  d.setAttribute('role','dialog'); d.setAttribute('aria-label','Registration required');
+  d.style.cssText='position:fixed;inset:0;background:rgba(16,40,60,.96);color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.6 system-ui,sans-serif;text-align:center';
+  d.innerHTML='<div style="max-width:560px"><div style="font-size:44px">🔒</div><h1 style="margin:.3em 0">This lab is locked</h1>'
+    +'<p>Please watch the Episode 1 premiere video first, then do the lab. Cyber Smart labs are free for registered students.</p>'
+    +'<p><a href="https://youtu.be/TfSFC8uFu6A" style="display:inline-block;background:#fff;color:#10283c;padding:13px 22px;border-radius:10px;font-weight:750;text-decoration:none">▶ Watch Episode 1 premiere</a></p>'
+    +'<p><a href="./#register" style="display:inline-block;background:#ffd166;color:#10283c;padding:13px 22px;border-radius:10px;font-weight:750;text-decoration:none">Register free to unlock</a></p>'
+    +'<p><a href="./#contents" style="color:#ffd166">See all course contents</a></p>'
+    +'<p style="font-size:14px;color:#bcd2dd">Already registered on another device? <button id="cyber-already" style="background:none;border:0;color:#ffd166;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Unlock on this device</button></p></div>';
+  document.body.appendChild(d);
+  document.body.style.overflow='hidden';
+  document.getElementById('cyber-already').onclick=function(){
+    try{localStorage.setItem('cyber-registered','1')}catch(e){}
+    d.remove(); document.body.style.overflow='';
+  };
+})();
+</script>
+</body></html>
