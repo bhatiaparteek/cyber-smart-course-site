@@ -333,4 +333,26 @@ get('clear').onclick=()=>{
  }
 };
 render();
-</script></body></html>
+</script>
+<script>
+/* Registration gate: course access unlocks after free registration on the course page. */
+(function(){
+  var ok=false; try{ok=localStorage.getItem('cyber-registered')==='1'}catch(e){}
+  if(ok) return;
+  var d=document.createElement('div');
+  d.setAttribute('role','dialog'); d.setAttribute('aria-label','Registration required');
+  d.style.cssText='position:fixed;inset:0;background:rgba(16,40,60,.96);color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.6 system-ui,sans-serif;text-align:center';
+  d.innerHTML='<div style="max-width:560px"><div style="font-size:44px">🔒</div><h1 style="margin:.3em 0">This lab is locked</h1>'
+    +'<p>Cyber Smart labs are free for registered students. Register once on the course page to unlock Episode 1 — and every weekly episode after it.</p>'
+    +'<p><a href="./#register" style="display:inline-block;background:#ffd166;color:#10283c;padding:13px 22px;border-radius:10px;font-weight:750;text-decoration:none">Register free to unlock</a></p>'
+    +'<p><a href="./#contents" style="color:#ffd166">See all course contents</a></p>'
+    +'<p style="font-size:14px;color:#bcd2dd">Already registered on another device? <button id="cyber-already" style="background:none;border:0;color:#ffd166;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Unlock on this device</button></p></div>';
+  document.body.appendChild(d);
+  document.body.style.overflow='hidden';
+  document.getElementById('cyber-already').onclick=function(){
+    try{localStorage.setItem('cyber-registered','1')}catch(e){}
+    d.remove(); document.body.style.overflow='';
+  };
+})();
+</script>
+</body></html>
