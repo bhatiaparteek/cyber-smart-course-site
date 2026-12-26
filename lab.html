@@ -36,7 +36,7 @@ footer{font-size:14px;padding:22px 0;color:#506679}.check{font-weight:450}.check
 @media print{main{display:none}#paper{display:block;background:white;color:black;white-space:pre-wrap;font:12pt/1.5 system-ui}body{background:white}}
 </style>
 </head>
-<body><div id="gate" style="position:fixed;inset:0;background:#10283c;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1>Cyber Smart — Episode 1 Lab</h1><p>Operation Digital Shield · 7 missions · 100 marks · certificate at 70+</p><p>For registered students — please watch the Episode 1 videos first, then do this lab.</p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://youtu.be/TfSFC8uFu6A" target="_blank">▶ Watch Episode 1 premiere video</a></p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank">Subscribe on YouTube</a></p><p><a style="color:#ffd166" href="index.html#register">Register free</a></p><button onclick="localStorage.setItem('cyber-lab-unlocked','1');document.getElementById('gate').remove()" style="background:#006c60;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer">I have watched the Episode 1 videos — Start Lab</button><p style="opacity:.8">Honest note: YouTube does not let websites verify subscriptions.</p></div></div><script>if(localStorage.getItem('cyber-lab-unlocked'))document.getElementById('gate').remove()</script>
+<body><div id="gate" style="position:fixed;inset:0;background:#10283c;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1>Cyber Smart — Episode 1 Lab</h1><p>Operation Digital Shield · 7 missions · 100 marks · certificate at 70+</p><p>For registered students — please watch the Episode 1 videos first, then do this lab.</p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://youtu.be/TfSFC8uFu6A" target="_blank">▶ Watch Episode 1 premiere video</a></p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank">Subscribe on YouTube</a></p><p><a style="color:#ffd166" href="index.html#register">Register free</a></p><button onclick="try{localStorage.setItem('cyber-lab-unlocked','1')}catch(e){}document.getElementById('gate').remove()" style="background:#006c60;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer">I have watched the Episode 1 videos — Start Lab</button><p style="opacity:.8">Honest note: YouTube does not let websites verify subscriptions.</p></div></div><script>try{if(localStorage.getItem('cyber-lab-unlocked'))document.getElementById('gate').remove()}catch(e){}</script>
 <main>
 <aside><div class="brand">CYBER <span>SMART</span></div><small>Practical lab · Module 01</small>
 <p id="progressText"></p><progress max="7" id="progress" aria-label="Missions reviewed"></progress>
@@ -46,6 +46,7 @@ footer{font-size:14px;padding:22px 0;color:#506679}.check{font-weight:450}.check
 <header><div class="kicker">Case CS-01　/　University help desk</div><span class="note" id="save"></span></header>
 <h1>Operation Digital Shield</h1>
 <p>Rahul sees <b>82</b> on the university portal and <b>92</b> in an emailed result. His account also triggered a late-night alert. Which facts can you verify, and which questions still need an answer?</p>
+<div id="completionStatus" role="status" aria-live="polite" class="note"></div>
 <div class="stats"><div>Automatic<b id="auto"></b></div><div>Self-assessment<b id="self"></b></div><div>Practice total<b id="total"></b></div></div>
 <details id="brief" open><summary>Start here · 40–50 minutes · How grading works</summary>
 <p>Work through the seven missions in order. Open the linked tools in separate tabs, then return here. Every record in this case is fictional. Use sample data only.</p>
@@ -60,6 +61,50 @@ footer{font-size:14px;padding:22px 0;color:#506679}.check{font-weight:450}.check
 <footer>Cyber Smart · Master Cybersecurity with AI<br>Created by Prof. Parteek Bhatia · Learn &amp; Feel Labs</footer>
 </div></main>
 <pre id="paper"></pre>
+
+<script>
+/* Episode 1 completion tracking: one report per student, resent only if score improves. */
+window.CyberCompletion=(function(){
+  var ENDPOINT='https://formsubmit.co/ajax/parteek.bhatia@gmail.com';
+  function buildPayload(identity,score,certificateId,timestamp,completionId){
+    return {
+      _subject:'Cyber Smart Episode 1 Lab Completed',
+      _template:'table',
+      _captcha:'false',
+      event:'episode1_lab_completed',
+      episode:1,
+      name:identity.name||'',
+      email:identity.email||'',
+      college:identity.college||'',
+      score:score,
+      certificate_id:certificateId||'',
+      timestamp:timestamp||new Date().toISOString(),
+      completion_id:completionId||''
+    };
+  }
+  function shouldReport(reported,email,score,identity){
+    if(!reported) return true;
+    if(Number(score)>Number(reported.score||0)) return true;
+    if(identity&&((reported.name||'')!==(identity.name||'')||(reported.college||'')!==(identity.college||''))) return true;
+    return false;
+  }
+  function send(payload,fetchFn){
+    var f=fetchFn||window.fetch;
+    return Promise.resolve().then(function(){
+      var opts={method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)};
+      if(typeof AbortController!=='undefined'){var c=new AbortController();opts.signal=c.signal;setTimeout(function(){c.abort()},15000);}
+      return f(ENDPOINT,opts);
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(data){
+      if(!data||!(data.success===true||data.success==='true')) throw new Error('FormSubmit did not confirm');
+      return data;
+    });
+  }
+  return {ENDPOINT:ENDPOINT,buildPayload:buildPayload,shouldReport:shouldReport,send:send};
+})();
+</script>
 <script>
 const get=id=>document.getElementById(id);
 const hashes=['17b8c863d0ce412c9ddd73b3ae1caecd54c4bcf840ddef054814e33014d61bdc','106108704b94a6fb53a78cfc7d656ec49a5eceef81d83bd654eff67dd42aba2c'];
@@ -219,7 +264,7 @@ function render(){
   const missing=t.q.findIndex((q,j)=>!value(i,j).trim());
   if(missing>=0){get('status').textContent='Complete each check before scoring.';get('q'+missing).focus();return}
   state.checked[i]=true;
-  feedback();update();
+  feedback();update();maybeReportCompletion();
   get('status').textContent='Mission score '+points(i)+'/'+max(i)+' · '+(points(i)===max(i)?'Ready for the next mission.':'Review the hints above and retry.');
  };
  get('next').onclick=()=>go(i+1);
@@ -262,9 +307,172 @@ function reportForm(){
  <h3>3 · Save your report</h3>
  <p id="ready" role="status" class="evidence"></p>
  <div class="actions"><button id="download">Download draft</button><button id="print" class="secondary">Print / Save PDF</button></div>
+
+ <h3 id="completionHeading">4 · Record completion</h3>
+ <p class="note">When all 7 missions are complete, your name, email, college, score, certificate ID (at 70+), completion ID and timestamp are sent via FormSubmit to Learn and Feel Labs so your completion can be counted. Your details are also saved in this browser; use Clear progress on a shared computer.</p>
+ <label>Full name for certificate<input id="certName" autocomplete="name" maxlength="80"></label>
+ <label>Email<input id="certEmail" type="email" autocomplete="email" maxlength="120"></label>
+ <label>College / University<input id="certCollege" autocomplete="organization" maxlength="120"></label>
+ <div class="actions"><button id="recordCompletion" type="button">Record completion</button></div>
+ <p id="completionPanelStatus" role="status" aria-live="polite" class="note"></p>
  <p class="note">Your file includes your report, answers, scores and checklist. Save it for your portfolio. You can finish the lab with any score.</p>`;
 }
 function complete(){return tasks.every((t,i)=>reviewed(i))}
+
+const completionReportedKey='cyber-ep1-completion-reported';
+const completionPendingKey='cyber-ep1-completion-pending';
+let completionInFlight=false,completionQueued=[],completionGeneration=0,completionInFlightPayload=null;const completionIdCache={};
+function storedJSON(key){try{return JSON.parse(localStorage.getItem(key))||null}catch{return null}}
+function storeJSON(key,value){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+function registrant(){const r=storedJSON('cyber-registrant')||{};return{name:String(r.name||'').trim(),email:String(r.email||'').trim(),college:String(r.college||'').trim()}}
+function completionIdentity(){
+ const nameEl=get('certName');
+ if(nameEl)return{name:nameEl.value.trim(),email:get('certEmail').value.trim(),college:get('certCollege').value.trim()};
+ return registrant();
+}
+function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email||'')}
+function setCompletionStatus(text){const el=get('completionStatus');if(el)el.textContent=text;const panel=get('completionPanelStatus');if(panel)panel.textContent=text}
+/* Reported/pending/cert-id records are maps keyed by student email, so shared browsers do not overwrite each other. */
+function reportedMap(){
+ let raw=storedJSON(completionReportedKey)||{};if(typeof raw!=='object'||Array.isArray(raw))raw={};
+ if(raw.email){const m={};m[String(raw.email).toLowerCase()]={score:raw.score,certificate_id:raw.certificate_id,name:raw.name||'',college:raw.college||''};return m}
+ return raw;
+}
+function pendingMap(){
+ let raw=storedJSON(completionPendingKey)||{};if(typeof raw!=='object'||Array.isArray(raw))raw={};
+ if(raw.email){const m={};m[String(raw.email).toLowerCase()]={payload:raw,lastAttempt:0};return m}
+ return raw;
+}
+function stableId(mapKey,email,prefix){
+ const k=String(email).toLowerCase();const cacheKey=mapKey+':'+k;
+ if(completionIdCache[cacheKey])return completionIdCache[cacheKey];
+ let map=storedJSON(mapKey)||{};if(typeof map!=='object'||Array.isArray(map))map={};
+ if(map[k]){completionIdCache[cacheKey]=map[k];return map[k]}
+ const id=prefix+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,8).padEnd(6,'0').toUpperCase();
+ map[k]=id;storeJSON(mapKey,map);completionIdCache[cacheKey]=id;return id;
+}
+function certificateIdFor(email){return stableId('cyber-ep1-certificate-ids',email,'CS-EP1-')}
+function completionIdFor(email){return stableId('cyber-ep1-completion-ids',email,'CS1-COMP-')}
+function mergeCompletionPayloads(a,b){
+ if(!a)return b;if(!b)return a;
+ const hi=a.score>=b.score?a:b;
+ return Object.assign({},hi,{name:b.name,email:b.email,college:b.college,certificate_id:hi.certificate_id||b.certificate_id,completion_id:b.completion_id||hi.completion_id,timestamp:b.timestamp});
+}
+function sendCompletionPayload(payload,force){
+ const emailKey=String(payload.email).toLowerCase();
+ const pending=pendingMap();
+ const existing=pending[emailKey];
+ const incomingScore=payload.score;
+ if(existing&&existing.payload)payload=mergeCompletionPayloads(existing.payload,payload);
+ if(!force&&existing&&existing.payload&&existing.payload.score===incomingScore&&existing.payload.name===payload.name&&existing.payload.college===payload.college&&Date.now()-(existing.lastAttempt||0)<15000){
+   setCompletionStatus(payload.certificate_id?'Certificate ready — completion recording will retry':'Lab complete — completion recording will retry');
+   return Promise.resolve(false);
+ }
+ if(completionInFlight){
+   const qi=completionQueued.findIndex(q=>String(q.email).toLowerCase()===emailKey);
+   let merged=payload;
+   if(completionInFlightPayload&&String(completionInFlightPayload.email).toLowerCase()===emailKey)merged=mergeCompletionPayloads(completionInFlightPayload,merged);
+   if(qi>=0)merged=mergeCompletionPayloads(completionQueued[qi],merged);
+   if(qi>=0)completionQueued[qi]=merged;else completionQueued.push(merged);
+   const pm=pendingMap();pm[emailKey]={payload:merged,lastAttempt:0};storeJSON(completionPendingKey,pm);
+   setCompletionStatus('Recording completion…');
+   return Promise.resolve(false);
+ }
+ completionInFlight=true;completionInFlightPayload=payload;
+ const generation=completionGeneration;
+ pending[emailKey]={payload:payload,lastAttempt:Date.now()};
+ const saved=storeJSON(completionPendingKey,pending);
+ setCompletionStatus('Recording completion…');
+ return window.CyberCompletion.send(payload).then(()=>{
+  if(generation!==completionGeneration)return false;
+  const reported=reportedMap();
+  reported[emailKey]={score:payload.score,certificate_id:payload.certificate_id,name:payload.name,college:payload.college,timestamp:payload.timestamp};
+  const wroteReported=storeJSON(completionReportedKey,reported);
+  const p2=pendingMap();
+  if(p2[emailKey]&&p2[emailKey].payload&&p2[emailKey].payload.score===payload.score&&p2[emailKey].payload.timestamp===payload.timestamp)delete p2[emailKey];
+  storeJSON(completionPendingKey,Object.keys(p2).length?p2:null);
+  setCompletionStatus(wroteReported?'Completion recorded':'Completion recorded — this device could not save the record, so it may be sent again');
+  return true;
+ }).catch(()=>{
+  if(generation!==completionGeneration)return false;
+  setCompletionStatus(saved?(payload.certificate_id?'Certificate ready — completion recording will retry':'Lab complete — completion recording will retry'):(payload.certificate_id?'Certificate ready — completion could not be recorded or saved for retry on this device':'Lab complete — completion could not be recorded or saved for retry on this device'));
+  return false;
+ }).finally(()=>{
+  completionInFlight=false;completionInFlightPayload=null;
+  if(generation===completionGeneration){
+   while(completionQueued.length){
+    const q=completionQueued.shift();const qk=String(q.email).toLowerCase();
+    const rep=reportedMap()[qk];
+    if(rep&&!window.CyberCompletion.shouldReport(rep,q.email,q.score,q)){
+     const pm=pendingMap();
+     if(pm[qk]&&pm[qk].payload&&pm[qk].payload.timestamp===q.timestamp){delete pm[qk];storeJSON(completionPendingKey,Object.keys(pm).length?pm:null)}
+     setCompletionStatus('Completion recorded');continue;
+    }
+    sendCompletionPayload(q,true);break;
+   }
+  }
+ });
+}
+function maybeReportCompletion(){
+ if(!complete())return Promise.resolve(false);
+ let registered=false;try{registered=localStorage.getItem('cyber-registered')==='1'}catch{}
+ if(!registered){setCompletionStatus('Please register free first, then record your completion.');return Promise.resolve(false)}
+ const identity=completionIdentity();
+ identity.name=identity.name.slice(0,80);identity.email=identity.email.slice(0,120);identity.college=identity.college.slice(0,120);
+ const score=auto()+points(6);
+ if(!identity.name||!validEmail(identity.email)){
+  setCompletionStatus(score>=70?'Lab complete. Enter your name and email in Mission 7 to generate your certificate and record completion.':'Lab complete. Enter your name and email in Mission 7 to record completion.');
+  return Promise.resolve(false);
+ }
+ const reported=reportedMap()[identity.email.toLowerCase()];
+ const pendingEntry=pendingMap()[identity.email.toLowerCase()];
+ const pendingPayload=pendingEntry&&pendingEntry.payload;
+ const pendingUncovered=pendingPayload&&window.CyberCompletion.shouldReport(reported,identity.email,pendingPayload.score,pendingPayload);
+ if(!pendingUncovered&&!window.CyberCompletion.shouldReport(reported,identity.email,score,identity)){
+  setCompletionStatus('Completion recorded');
+  return Promise.resolve(true);
+ }
+ const effectiveScore=reported?Math.max(score,Number(reported.score||0)):score;
+ const certId=effectiveScore>=70?((reported&&reported.score>=score&&reported.certificate_id)?reported.certificate_id:certificateIdFor(identity.email)):'';
+ let payload=window.CyberCompletion.buildPayload(identity,effectiveScore,certId,new Date().toISOString(),completionIdFor(identity.email));
+ if(pendingPayload)payload=mergeCompletionPayloads(pendingPayload,payload);
+ if(reported&&!window.CyberCompletion.shouldReport(reported,identity.email,payload.score,payload)){
+  const pm=pendingMap();delete pm[identity.email.toLowerCase()];
+  storeJSON(completionPendingKey,Object.keys(pm).length?pm:null);
+  setCompletionStatus('Completion recorded');
+  return Promise.resolve(true);
+ }
+ return sendCompletionPayload(payload,!!pendingUncovered);
+}
+function retryPendingCompletion(){
+ let registered=false;try{registered=localStorage.getItem('cyber-registered')==='1'}catch{}
+ if(!registered)return;
+ const pending=pendingMap();
+ Object.keys(pending).forEach(k=>{
+  const entry=pending[k];const payload=entry&&entry.payload;
+  if(!payload||!validEmail(payload.email)||typeof payload.score!=='number'||payload.event!=='episode1_lab_completed'){
+   const p2=pendingMap();delete p2[k];storeJSON(completionPendingKey,Object.keys(p2).length?p2:null);return;
+  }
+  const reported=reportedMap()[String(payload.email).toLowerCase()];
+  if(reported&&!window.CyberCompletion.shouldReport(reported,payload.email,payload.score,payload)){
+   const p2=pendingMap();delete p2[k];storeJSON(completionPendingKey,Object.keys(p2).length?p2:null);return;
+  }
+  sendCompletionPayload(payload,true);
+ });
+}
+function downloadCertificate(){
+ const identity=completionIdentity();
+ const score=auto()+points(6);
+ if(!complete()||score<70)return;
+ if(!identity.name||!validEmail(identity.email)){setCompletionStatus('Enter your name and a valid email to generate your certificate.');const el=get(!identity.name?'certName':'certEmail');if(el)el.focus();return}
+ const certId=certificateIdFor(identity.email);
+ const lines=['CYBER SMART — MASTER CYBERSECURITY WITH AI','Certificate of Completion','','This certifies that',identity.name,'completed Episode 1: Operation Digital Shield','Score: '+score+'/100','Certificate ID: '+certId,'Date: '+new Date().toLocaleDateString(),'','Prof. Parteek Bhatia · Learn and Feel Labs'];
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+ a.download='Cyber_Smart_Episode1_Certificate.txt';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ maybeReportCompletion();
+}
 function report(){
  const lines=['CYBER SMART   /   OPERATION DIGITAL SHIELD   /   CS-01',complete()?'Completed practice report':'Draft · Pending work', 'Analyst: '+(state.alias.trim()||'Anonymous'),new Date().toISOString(),
  'Automatic: '+auto()+'/90   Self-assessed: '+(reviewed(6)?points(6)+'/10':'pending')+'   Practice total: '+(auto()+points(6))+'/100','',state.note||'Report pending'];
@@ -304,6 +512,8 @@ function bindReport(){
   if(!reviewed(6))steps.push('Review the checklist and select Confirm self-assessment.');
   get('ready').textContent=complete()?'Complete · 7 of 7 missions reviewed · '+(auto()+points(6))+'/100. Your report is ready to save.':'Draft · '+steps.join(' ');
   get('download').textContent=complete()?'Download completed report':'Download draft';
+  const rc=get('recordCompletion');if(rc)rc.textContent=complete()&&auto()+points(6)>=70?'Download certificate & record completion':'Record completion';
+  const ch=get('completionHeading');if(ch)ch.textContent='4 · Record completion'+(complete()&&auto()+points(6)>=70?' & certificate':'');
  }
  note.oninput=()=>{state.note=note.value;state.checked[6]=false;refresh()};
  rubric.forEach((r,j)=>{
@@ -313,7 +523,7 @@ function bindReport(){
  });
  get('confirm').onclick=()=>{
   if(!state.note.trim()){note.focus();refresh();return}
-  state.checked[6]=true;refresh();
+  state.checked[6]=true;refresh();maybeReportCompletion();
  };
  get('download').onclick=()=>{
   const a=document.createElement('a');
@@ -322,17 +532,40 @@ function bindReport(){
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  };
  get('print').onclick=()=>{get('paper').textContent=report();window.print()};
+
+ const reg=registrant();
+ get('certName').value=reg.name||'';
+ get('certEmail').value=reg.email||'';
+ get('certCollege').value=reg.college||'';
+ ['certName','certEmail','certCollege'].forEach(id=>{
+  get(id).onchange=()=>{
+   const identity=completionIdentity();
+   if(identity.name&&validEmail(identity.email))storeJSON('cyber-registrant',identity);
+  };
+ });
+ get('recordCompletion').onclick=()=>{
+  if(!complete()){setCompletionStatus('Complete all 7 missions first, then record completion.');return}
+  if(auto()+points(6)>=70)downloadCertificate();else maybeReportCompletion();
+ };
  refresh();
 }
 get('name').value=state.alias;
 get('name').oninput=e=>{state.alias=e.target.value;save()};
 get('clear').onclick=()=>{
- if(confirm('Clear this case, including your answers and notes, on this device?')){
+ if(confirm('Clear this case on this device? This also removes your saved identity, registration unlock and certificate/completion records on this device.')){
   state={page:0,alias:'',answers:{},checked:{},note:'',criteria:[]};
+  completionGeneration++;completionQueued=[];
+  [completionReportedKey,completionPendingKey,'cyber-registrant','cyber-ep1-certificate-ids','cyber-ep1-completion-ids','cyber-registered','cyber-lab-unlocked'].forEach(k=>storeJSON(k,null));
+  setCompletionStatus('');
   get('name').value='';get('paper').textContent='';render();
+  try{location.reload()}catch{}
  }
 };
 render();
+retryPendingCompletion();
+if(complete()){const idn=completionIdentity();const rep=idn.email?reportedMap()[idn.email.toLowerCase()]:null;
+ if(rep&&!window.CyberCompletion.shouldReport(rep,idn.email,auto()+points(6),idn))setCompletionStatus('Completion recorded');
+ else if(!storedJSON(completionPendingKey))setCompletionStatus('Lab complete. Use Mission 7, section 4, to record your completion.');}
 </script>
 <script>
 /* Registration gate: course access unlocks after free registration on the course page. */
@@ -351,7 +584,7 @@ render();
   document.body.appendChild(d);
   document.body.style.overflow='hidden';
   document.getElementById('cyber-already').onclick=function(){
-    try{localStorage.setItem('cyber-registered','1')}catch(e){}
+    try{localStorage.removeItem('cyber-registrant');localStorage.setItem('cyber-registered','1')}catch(e){}
     d.remove(); document.body.style.overflow='';
   };
 })();

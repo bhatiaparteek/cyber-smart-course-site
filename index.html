@@ -181,8 +181,18 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
     if(lock){lock.textContent='🔓 Unlocked for you';lock.classList.add('open')}
     document.querySelectorAll('[data-register-cta]').forEach(function(a){a.textContent='▶ Watch Episode 1 premiere';a.href='https://youtu.be/TfSFC8uFu6A'});
   }
-  document.getElementById('reg').addEventListener('submit',setRegistered);
-  document.getElementById('already').addEventListener('click',function(){setRegistered();applyUnlock();document.getElementById('contents').scrollIntoView({behavior:'smooth'})});
+  document.getElementById('reg').addEventListener('submit',function(){
+    try{
+      var f=document.getElementById('reg');
+      localStorage.setItem('cyber-registrant',JSON.stringify({
+        name:(f.elements['name'].value||'').trim(),
+        email:(f.elements['email'].value||'').trim(),
+        college:(f.elements['college'].value||'').trim()
+      }));
+    }catch(e){}
+    setRegistered();
+  });
+  document.getElementById('already').addEventListener('click',function(){try{localStorage.removeItem('cyber-registrant')}catch(e){}setRegistered();applyUnlock();document.getElementById('contents').scrollIntoView({behavior:'smooth'})});
   if(new URLSearchParams(location.search).get('registered'))setRegistered();
   applyUnlock();
 })();
