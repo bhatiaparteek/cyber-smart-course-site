@@ -26,7 +26,9 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 .final-cert p{max-width:820px;margin:10px auto;font-size:clamp(17px,2.4vw,20px)}
 .final-cert strong{color:#ffd166}
 .final-cert .cert-rule{width:110px;height:4px;background:#ffd166;border-radius:999px;margin:18px auto}
-@media(max-width:640px){.lock{margin-left:0}.final-cert{padding:28px 20px}}
+.ep-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:18px;margin-top:8px}.tools-col{background:#fff8df;border:1px solid #ecd28a;border-radius:12px;padding:14px 16px}.tools-col h4{margin:0 0 8px;color:#7a5200}.tools-col ul{margin:0;padding-left:20px}.case{font-weight:650}.ai-thread{background:#eef2ff;border-left:4px solid #3559a8;border-radius:8px;padding:10px 14px;margin-top:12px}.tools-section{margin:34px 0 10px;padding:30px clamp(20px,4vw,40px);background:#fff;border:3px solid #006c60;border-radius:20px;box-shadow:0 12px 32px rgba(16,40,60,.16)}.tools-section h2{margin-top:0;color:#006c60}.tool-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}.tool-group{background:#eef6f4;border:1px solid #c9ded8;border-radius:14px;padding:16px 18px}.tool-group h3{margin:0 0 8px;color:#10283c}.tool-group ul{margin:0;padding-left:20px}.tool-count{display:inline-block;background:#ffd166;color:#10283c;font-weight:800;border-radius:999px;padding:6px 14px}
+@media(max-width:760px){.ep-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.lock{margin-left:0}.final-cert{padding:28px 20px}.tools-section{padding:24px 18px}}
 </style></head>
 <body>
 <header><img src="logo.jpg" alt="Learn and Feel Labs logo"><div><strong>Learn and Feel Labs</strong><br>Cyber Smart Course</div><a href="https://learnandfeellabs.com">Main website →</a></header>
@@ -34,7 +36,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <section class="hero">
 <p>PROF. PARTEEK BHATIA · 25+ YEARS OF GLOBAL ACADEMIC EXPERIENCE</p>
 <h1>Cyber Smart</h1>
-<p><strong>Master Cybersecurity with AI</strong> — a free, beginner-first course. See everything inside below: all 10 episodes, sessions, tools, labs and final certificate. The course contents are visible to everyone; <strong>access is locked until you register free</strong>.</p>
+<p><strong>Master Cybersecurity with AI</strong> — a free, beginner-first course. Follow Rahul through 10 real-life cases: all 10 episodes, <strong>27 named tools</strong>, labs and one final certificate. University Intro to Cybersecurity topics, simplified and practical — <strong>no math, no software install</strong>. Episodes 2–10 are <strong>English only</strong>. The course contents are visible to everyone; <strong>access is locked until you register free</strong>.</p>
 <p>Free opening premiere: <strong>Episode 1, 26 December 2026, 7:00 PM IST</strong>. Full course Cohort 1 opens <strong>15 January 2027</strong>, with one new episode unlocking every Friday for registered students.</p>
 <a class="btn" href="#register" data-register-cta>Register free to unlock</a>
 <a class="btn btn2" href="#contents">See all course contents ↓</a>
@@ -46,22 +48,19 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 
 <h2>How it works</h2>
 <div class="grid steps">
-<div class="card"><b>1 · Check the contents</b><p>Every episode, session, tool and lab is listed openly on this page — no surprises.</p></div>
+<div class="card"><b>1 · Check the contents</b><p>Every episode starts with Rahul's case story. Concepts and tools are introduced only to solve the case — no surprises.</p></div>
 <div class="card"><b>2 · Register free</b><p>One free registration covers the full series, labs and final-certificate eligibility.</p></div>
-<div class="card"><b>3 · Watch first, then lab</b><p>Watch the Episode 1 premiere video first. Do the lab only after watching the videos. A new episode unlocks every Friday from 15 January 2027.</p></div>
+<div class="card"><b>3 · Watch first, then lab</b><p>Watch first, follow the actual-screen tool demo, then do the lab. Browser tools only — no install, no math. A new episode unlocks every Friday from 15 January 2027.</p></div>
 <div class="card"><b>4 · Earn the final certificate</b><p>Complete all 10 episode labs, scoring 70+ out of 100 in each lab. One final course certificate is generated only after all 10 labs are complete — there are no per-episode certificates.</p></div>
 </div>
 
 <h2 id="contents">Course contents — 10 episodes</h2>
-<p class="note">🔒 Locked items open for registered students on the unlock date shown. Outlines for later episodes may be refined before they unlock; the topics, labs and 100-mark pattern stay as shown.</p>
+<p class="note">🔒 Locked items open for registered students on the unlock date shown. Final plan: Rahul case story → maximum 3 concepts → 2–3 named browser tools on actual screen → independent lab variant. From Episode 2 onward, every episode includes a 60–90 second <strong>Attacker AI vs Defender AI</strong> segment. English only, no math, no install, mobile equal marks.</p>
 
-<article class="ep" id="ep1"><div class="ep-head"><span class="ep-num">Episode 1</span><div><h3>Cybersecurity Foundations</h3><p class="meta">Premiere 26 Dec 2026, 7:00 PM IST · Watch the videos first, then do the lab</p></div><span class="lock" data-lock>🔒 Locked — register free</span></div>
-<ul>
-<li><strong>Session 1:</strong> Is cybersecurity a good career in the AI era? Rahul's phishing near-miss, the CIA triad, threat vs vulnerability vs risk vs control.</li>
-<li><strong>Session 2:</strong> AI for cybersecurity — logs and anomaly detection, false positives, voice cloning, prompt injection, SHA-256 fingerprints, SOC careers.</li>
-<li><strong>Tools:</strong> Jigsaw phishing check, CyberChef (SHA-256), Diffchecker.</li>
-</ul>
-<div class="lab"><strong>▶ Start here: Episode 1 videos</strong><br>
+<article class="ep" id="ep1"><div class="ep-head"><span class="ep-num">Episode 1</span><div><h3>Foundations: Operation Digital Shield</h3><p class="meta">Premiere 26 Dec 2026, 7:00 PM IST · Watch the videos first, then do the lab</p></div><span class="lock" data-lock>🔒 Locked — register free</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Marks portal alert + changed record</p><p>CIA triad, logs as evidence, SOC detect/respond. Triage an alert, compare records and fingerprint a file.</p></div>
+<aside class="tools-col" aria-label="Episode 1 tools"><h4>🛠 Tools you will use</h4><ul><li>CyberChef (SHA-256)</li><li>Diffchecker</li><li>Digital Shield Log Viewer</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> Operation Digital Shield — 7 investigation missions · 100 marks · pass 70+ · completion counts toward the final certificate.</div><div class="lab"><strong>▶ Start here: Episode 1 videos</strong><br>
 <strong>Hindi version</strong><br>
 <a class="btn" href="https://youtu.be/TfSFC8uFu6A">Watch Part 1 (Hindi)</a>
 <a class="btn" href="https://youtu.be/lXCx0Bk28Zc">Watch Part 2 (Hindi)</a><br>
@@ -71,83 +70,65 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <a class="btn btn2" href="./lab.html">Open Episode 1 Lab — Operation Digital Shield</a><br>
 <span class="note">Do the lab after watching all the videos of Module 1. The Episode 1 lab (Operation Digital Shield — 7 investigation missions · 100 marks · completion counts toward the final certificate) comes after watching, so every mission makes sense.</span></div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 2</span><div><h3>Phishing Investigation</h3><p class="meta">Unlocks Friday 22 January 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li><strong>Session 1:</strong> Email and phishing investigation — reading headers, sender identity vs authority, SPF / DKIM / DMARC.</li>
-<li><strong>Session 2:</strong> Domain and threat investigation — checking a suspicious website before trusting it.</li>
-<li><strong>Tools:</strong> MXToolbox, ICANN lookup, VirusTotal.</li>
-</ul>
-<div class="lab"><strong>Lab: Scholarship Shield</strong> — guided investigation + independent challenge · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
+<article class="ep" id="ep2"><div class="ep-head"><span class="ep-num">Episode 2</span><div><h3>Phishing Investigation</h3><p class="meta">Unlocks Friday 22 January 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Scholarship deadline message</p><p>Social engineering, sender authentication (SPF/DKIM/DMARC as one simple idea) and domain trust. Verify sender and link safely — never click the live link.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 2 tools"><h4>🛠 Tools you will use</h4><ul><li>Scholarship Shield Inbox</li><li>MXToolbox Email Header Analyzer</li><li>VirusTotal (provided result)</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> Scholarship Shield — new phishing variant report · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 3</span><div><h3>Real or Fake? AI Deepfakes &amp; Digital Fraud</h3><p class="meta">Unlocks Friday 29 January 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li><strong>Session 1:</strong> Deepfake fraud patterns — fake family voice notes, fake announcements, pause–verify–separate channel, family code word, reporting on 1930 / cybercrime.gov.in.</li>
-<li><strong>Session 2:</strong> Live tool demos — reverse image search, video keyframes, photo metadata, and why a detector score is a clue, not a judge.</li>
-<li><strong>Session 3:</strong> Independent challenge — investigate new exhibits on your own and write the report.</li>
-<li><strong>Tools:</strong> Google Lens, InVID-WeVerify, ExifTool.</li>
-</ul>
-<div class="lab"><strong>Lab: Operation Reality Check</strong> — 7 missions · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
+<article class="ep" id="ep3"><div class="ep-head"><span class="ep-num">Episode 3</span><div><h3>Real or Fake? AI Deepfakes &amp; Digital Fraud</h3><p class="meta">Unlocks Friday 29 January 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Mother's voice note + Prof. Mehta video + Mira's photo</p><p>Provenance, reverse/context search, metadata and detector limits. Verify photo, video and voice; confirm through a separate channel. India reporting: 1930 / cybercrime.gov.in, plus global reporting.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 3 tools"><h4>🛠 Tools you will use</h4><ul><li>Google Lens</li><li>InVID Video Fragmentation (web)</li><li>Reality Check Metadata Viewer</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> Operation Reality Check — 3 new exhibits, verdict including Not Enough Evidence · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 4</span><div><h3>Passwords, MFA &amp; Account Security</h3><p class="meta">Unlocks Friday 5 February 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li>Strong passphrases, password managers and passkeys; two-factor authentication done right.</li>
-<li>Account recovery, SIM-swap and OTP scams, and securing your most important accounts first.</li>
-<li><strong>Tools:</strong> Have I Been Pwned, authenticator apps.</li>
-</ul>
-<div class="lab"><strong>Lab:</strong> account-security audit · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
+<article class="ep" id="ep4"><div class="ep-head"><span class="ep-num">Episode 4</span><div><h3>Secrets &amp; Signatures</h3><p class="meta">Unlocks Friday 5 February 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Send a project only to Mira, prove it is unchanged, spot a fake bank login</p><p>Cryptography without math: hash = fingerprint, encryption = lock and key, digital signature and certificate trust. Verify a file and a site certificate.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 4 tools"><h4>🛠 Tools you will use</h4><ul><li>CyberChef</li><li>Certificate Viewer</li><li>Have I Been Pwned (fictional route)</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> Crypto evidence note on a new file/site · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 5</span><div><h3>Safe Browsing, Wi-Fi &amp; Downloads</h3><p class="meta">Unlocks Friday 12 February 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li>Spotting fake websites and download traps; browser safety settings that matter.</li>
-<li>Public Wi-Fi risks, VPNs explained simply, and safe habits on shared networks.</li>
-</ul>
-<div class="lab"><strong>Lab:</strong> browsing &amp; Wi-Fi safety check · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
+<article class="ep" id="ep5"><div class="ep-head"><span class="ep-num">Episode 5</span><div><h3>Passwords, MFA, Access &amp; Privacy</h3><p class="meta">Unlocks Friday 12 February 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Reused password + class drive everyone can edit</p><p>MFA, least-privilege access, privacy and account recovery. Secure an account and fix over-sharing.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 5 tools"><h4>🛠 Tools you will use</h4><ul><li>MFA Code Simulator</li><li>Access Matrix Builder</li><li>Google Security Checkup (fictional route)</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> Account-security audit · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 6</span><div><h3>Social Media Privacy &amp; Oversharing</h3><p class="meta">Unlocks Friday 19 February 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li>What your posts reveal about you; privacy settings, location sharing and photo risks.</li>
-<li>Impersonation, fake profiles and protecting family members online.</li>
-</ul>
-<div class="lab"><strong>Lab:</strong> privacy self-audit · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
+<article class="ep" id="ep6"><div class="ep-head"><span class="ep-num">Episode 6</span><div><h3>Network &amp; Wi-Fi Security</h3><p class="meta">Unlocks Friday 19 February 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Hostel fake free-Wi-Fi login</p><p>DNS name-to-address, HTTPS protects content, firewall/VPN/Wi-Fi safe decisions. Follow a web journey and choose a safe connection.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 6 tools"><h4>🛠 Tools you will use</h4><ul><li>MXToolbox DNS Lookup</li><li>Packet Journey Simulator</li><li>Hostel Wi-Fi Decision Lab</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> New hostel scenario: network map + decisions · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 7</span><div><h3>Malware, Ransomware &amp; Backups</h3><p class="meta">Unlocks Friday 26 February 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li>How malware spreads, warning signs on phone and computer, and what to do first.</li>
-<li>Ransomware defence: backups that actually save you, and the 3-2-1 rule.</li>
-<li><strong>Tools:</strong> VirusTotal file checks.</li>
-</ul>
-<div class="lab"><strong>Lab:</strong> malware triage &amp; backup plan · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
+<article class="ep" id="ep7"><div class="ep-head"><span class="ep-num">Episode 7</span><div><h3>Malware, Linux, Logs &amp; Backups</h3><p class="meta">Unlocks Friday 26 February 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Lab PC behaves strangely after a USB drive</p><p>Permissions in plain words, log investigation, malware, patching and 3-2-1 backups. Find the bad login, harden and plan recovery.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 7 tools"><h4>🛠 Tools you will use</h4><ul><li>Guided Linux Terminal</li><li>Log Hunter</li><li>VirusTotal (provided hash only)</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> New log/malware variant + restore-test plan · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 8</span><div><h3>AI Scams, Prompt Injection &amp; AI Safety</h3><p class="meta">Unlocks Friday 5 March 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li>AI-powered scams at scale, and using AI tools without leaking your own data.</li>
-<li>Prompt injection explained for beginners — how AI assistants get tricked, and defences.</li>
-</ul>
-<div class="lab"><strong>Lab:</strong> AI-scam investigation · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
+<article class="ep" id="ep8"><div class="ep-head"><span class="ep-num">Episode 8</span><div><h3>Web Security</h3><p class="meta">Unlocks Friday 5 March 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Club record number changed — another student's record shows</p><p>Broken access control/IDOR, SQL injection (input becomes command) and XSS (input becomes script), with OWASP as the map. Find, evidence and fix only inside the safe lab.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 8 tools"><h4>🛠 Tools you will use</h4><ul><li>Club Records Security Lab</li><li>Request/Response Viewer</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> New club-app variant vulnerability report, lab only · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 9</span><div><h3>Incident Response &amp; Reporting</h3><p class="meta">Unlocks Friday 12 March 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li>Money sent to a scammer? The first hour matters — bank, 1930 helpline, cybercrime.gov.in.</li>
-<li>Preserving evidence and writing a clear incident report, like a professional.</li>
-</ul>
-<div class="lab"><strong>Lab:</strong> incident-report simulation · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
+<article class="ep" id="ep9"><div class="ep-head"><span class="ep-num">Episode 9</span><div><h3>Cloud, Identity &amp; AI Security</h3><p class="meta">Unlocks Friday 12 March 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: Club backup is public + helpdesk bot reveals its instructions</p><p>Shared responsibility, IAM least privilege, prompt injection and AI data leakage. Fix cloud access and test/defend the course bot.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 9 tools"><h4>🛠 Tools you will use</h4><ul><li>Cloud IAM Simulator</li><li>Course Helpdesk Bot</li><li>Access Matrix Builder</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> New cloud/AI variant risk register · 100 marks · pass 70+ · completion counts toward the final certificate.</div>
 </article>
-
-<article class="ep"><div class="ep-head"><span class="ep-num">Episode 10</span><div><h3>Capstone Investigation, Portfolio &amp; Careers</h3><p class="meta">Unlocks Friday 19 March 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
-<ul>
-<li>One full investigation using everything from Episodes 1–9.</li>
-<li>Building your cybersecurity portfolio and planning your next steps — SOC, certifications and careers.</li>
-</ul>
-<div class="lab"><strong>Capstone lab</strong> · 100 marks · pass 70+. After all 10 episode labs are complete, your one final course certificate is generated.</div>
+<article class="ep" id="ep10"><div class="ep-head"><span class="ep-num">Episode 10</span><div><h3>SOC Capstone: Incident Response &amp; Forensics</h3><p class="meta">Unlocks Friday 19 March 2027 for registered students</p></div><span class="lock">🔒 Locked</span></div>
+<div class="ep-grid"><div><p class="case">Rahul's case: College fest system compromised — Rahul leads the investigation</p><p>Incident-response lifecycle, preserve/hash/timeline forensics, SOC/SIEM triage and reporting. Full investigation: contain, recover, report. India 1930 and global reporting routes.</p><div class="ai-thread"><strong>Attacker AI vs Defender AI:</strong> how attackers use AI in this case, and how AI-assisted defence counters it.</div></div>
+<aside class="tools-col" aria-label="Episode 10 tools"><h4>🛠 Tools you will use</h4><ul><li>Evidence Timeline Builder</li><li>CyberChef (hash verify)</li><li>Incident Report Builder</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
+<div class="lab"><strong>Lab:</strong> Capstone portfolio · 100 marks · pass 70+. After all 10 episode labs are complete, your one final course certificate is generated.</div>
 </article>
+<section class="tools-section" aria-labelledby="tools-heading">
+<p class="tool-count">27 named tools · browser only · no install</p>
+<h2 id="tools-heading">Tools you will actually use</h2>
+<p>This is a practical course, not theory only. In every episode you watch the tool on <strong>actual screen</strong> — mouse, typing and taps visible — pause the video, follow along with safe fictional data, then use the same skill alone in the lab. No software, extension, VM or app install is required for marks, and every lab has a mobile route with equal marks.</p>
+<div class="tool-groups">
+<div class="tool-group"><h3>Investigate evidence</h3><ul><li>CyberChef</li><li>Diffchecker</li><li>Digital Shield Log Viewer</li><li>Log Hunter</li><li>Evidence Timeline Builder</li></ul></div>
+<div class="tool-group"><h3>Phishing &amp; media verification</h3><ul><li>Scholarship Shield Inbox</li><li>MXToolbox Email Header Analyzer</li><li>VirusTotal (provided hash/result)</li><li>urlscan.io (provided fictional result)</li><li>Google Lens</li><li>InVID Video Fragmentation (web)</li><li>Reality Check Metadata Viewer</li></ul></div>
+<div class="tool-group"><h3>Secrets, accounts &amp; access</h3><ul><li>Certificate Viewer</li><li>Certificate Transparency search (crt.sh)</li><li>Have I Been Pwned (fictional route)</li><li>MFA Code Simulator</li><li>Access Matrix Builder</li><li>Google Security Checkup (fictional route)</li></ul></div>
+<div class="tool-group"><h3>Network &amp; system</h3><ul><li>MXToolbox DNS Lookup</li><li>Packet Journey Simulator</li><li>Hostel Wi-Fi Decision Lab</li><li>Guided Linux Terminal</li></ul></div>
+<div class="tool-group"><h3>Web, cloud &amp; AI</h3><ul><li>Club Records Security Lab</li><li>Request/Response Viewer</li><li>Cloud IAM Simulator</li><li>Course Helpdesk Bot</li></ul></div>
+<div class="tool-group"><h3>Report like a professional</h3><ul><li>Incident Report Builder</li></ul><p class="note">Plus the evidence tables and report templates built into every lab — your portfolio artefacts.</p></div>
+</div>
+<p><strong>Practical value:</strong> you finish with tool evidence, investigation reports and a capstone portfolio — skills you can show, not only definitions you can repeat. Safe fictional data only: never paste real passwords, OTPs or private files into any tool.</p>
+</section>
 
 <section class="final-cert" aria-labelledby="final-certificate-heading">
 <p class="cert-kicker">🏆 Your goal — finish all 10 labs</p>
@@ -166,7 +147,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <label>Email<input type="email" name="email" required autocomplete="email"></label>
 <label>College / University<input name="college" autocomplete="organization"></label>
 <label>Country<input name="country" required autocomplete="country-name"></label>
-<label>Preferred language<select name="language"><option>English</option><option>Hindi</option><option>Both</option></select></label>
+<label>Preferred language<select name="language"><option>English</option></select></label>
 <label><input type="checkbox" required style="width:auto"> I agree to receive course updates by email.</label><br><br>
 <button class="submit" type="submit">Register free</button></form>
 <p class="note">Already registered (for example on another device)? <button class="linkbtn" type="button" id="already">Unlock on this device</button></p>
@@ -176,7 +157,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <div class="grid">
 <div class="card"><h3>Is it really free?</h3><p>Yes. Episodes, labs and the final certificate in this series are free for registered students.</p></div>
 <div class="card"><h3>I am a complete beginner. Can I join?</h3><p>Yes — the course is made for first-time learners. Every episode starts with a short refresher in plain language.</p></div>
-<div class="card"><h3>What do I need?</h3><p>A phone or computer with internet. Tools are free, and every lab has an offline-friendly route.</p></div>
+<div class="card"><h3>What do I need?</h3><p>A phone or computer with internet and a browser. 27 named tools, no software install, no math, and every lab has a mobile route with equal marks. Episodes 2–10 are English only.</p></div>
 <div class="card"><h3>How does the certificate work?</h3><p>There is one final course certificate, generated only after you complete all 10 episode labs with 70+ out of 100 in each lab. Each lab records your completion and score toward the final certificate; no certificate is issued for a single episode.</p></div>
 </div>
 </main>
