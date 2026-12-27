@@ -37,7 +37,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <section class="hero">
 <p>PROF. PARTEEK BHATIA · 25+ YEARS OF GLOBAL ACADEMIC EXPERIENCE</p>
 <h1>Cyber Smart</h1>
-<p><strong>Master Cybersecurity with AI</strong> — a free, beginner-first course. Follow Rahul through 10 real-life cases: all 10 episodes, <strong>27 named tools</strong>, labs and one final certificate. University Intro to Cybersecurity topics, simplified and practical — <strong>no math, no software install</strong>. Episodes 2–10 are <strong>English only</strong>. The course contents are visible to everyone; <strong>access is locked until you register free</strong>.</p>
+<p><strong>Master Cybersecurity with AI</strong> — a free, beginner-first course. Follow Rahul through 10 real-life cases: all 10 episodes, <strong>27 named tools</strong>, labs and one final certificate. University Intro to Cybersecurity topics, simplified and practical — <strong>no math, no software install</strong>. Episodes 2–10 are <strong>English only</strong>. The course contents are visible to everyone; <strong>Module 1 is open for everyone as a free preview. Modules 2–10, labs and the final certificate are for registered students</strong>.</p>
 <p>Free opening premiere: <strong>Episode 1, 26 December 2026, 7:00 PM IST</strong>. Full course Cohort 1 opens <strong>15 January 2027</strong>, with one new episode unlocking every Friday for registered students.</p>
 <a class="btn" href="#register" data-register-cta>Register free to unlock</a>
 <a class="btn btn2" href="#contents">See all course contents ↓</a>
@@ -58,7 +58,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <h2 id="contents">Course contents — 10 episodes</h2>
 <p class="note">🔒 Locked items open for registered students on the unlock date shown.</p>
 
-<article class="ep" id="ep1"><div class="ep-head"><span class="ep-num">Episode 1</span><div><h3>Foundations: Operation Digital Shield</h3><p class="meta">Premiere 26 Dec 2026, 7:00 PM IST · Watch the videos first, then do the lab</p></div><span class="lock" data-lock>🔒 Locked — register free</span></div>
+<article class="ep" id="ep1"><div class="ep-head"><span class="ep-num">Episode 1</span><div><h3>Foundations: Operation Digital Shield</h3><p class="meta">Premiere 26 Dec 2026, 7:00 PM IST · Watch the videos first, then do the lab</p></div><span class="lock open" data-lock>▶ Open preview — Module 1</span></div>
 <div class="ep-grid"><div><p class="case">Rahul's case: Marks portal alert + changed record</p><p>At 11:48 PM, Rahul gets a security alert — and the marks in the portal no longer match his record. Was it an attack, a mistake, or a false alarm? You investigate the evidence step by step, just like a security analyst.</p><p class="ep1-outcome"><strong>Outcome:</strong> you finish Episode 1 able to triage a security alert, compare two records for changes, and fingerprint a file — your first portfolio-ready incident report.</p></div>
 <aside class="tools-col" aria-label="Episode 1 tools"><h4>🛠 Tools you will use</h4><ul><li>CyberChef (SHA-256)</li><li>Diffchecker</li><li>Digital Shield Log Viewer</li></ul><p class="note">Browser only · no install · actual-screen follow-along</p></aside></div>
 <div class="lab"><strong>Lab:</strong> Operation Digital Shield — 7 investigation missions · 100 marks · pass 70+ · completion counts toward the final certificate.</div><div class="lab"><strong>▶ Start here: Episode 1 videos</strong><br>
@@ -141,7 +141,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 
 <h2 id="register">Register free to unlock the course</h2>
 <div class="reg">
-<p>Registered students get lab access, weekly episode unlocks and final-certificate eligibility. One registration covers the full series — free.</p>
+<p>Module 1 is open for everyone. Registered students get Modules 2–10, lab access, weekly episode unlocks and final-certificate eligibility. One registration covers the full series — free. No password to remember: after registration, student login is by a one-time link sent to your email.</p>
 <form id="reg" action="https://formsubmit.co/parteek.bhatia@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="Cyber Smart Series Registration"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://cyber.learnandfeellabs.com/?registered=1#contents">
 <label>Full name<input name="name" required autocomplete="name"></label>
@@ -149,9 +149,14 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <label>College / University<input name="college" autocomplete="organization"></label>
 <label>Country<input name="country" required autocomplete="country-name"></label>
 <label>Preferred language<select name="language"><option>English</option></select></label>
+<div id="subscribeBox"><p><strong>Before you register:</strong> please support the course —</p>
+<p>1. <a href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to Learn and Feel Labs on YouTube</a><br>
+2. <a href="https://whatsapp.com/channel/0029VbDxkHm1dAwD9RKAPF1n" target="_blank" rel="noopener">Join our WhatsApp Channel</a></p>
+<label><input type="checkbox" name="subscribed_confirmed" value="yes" required style="width:auto"> I have subscribed on YouTube and joined the WhatsApp Channel</label><br><br></div>
+<p class="note" id="collegeNote" hidden>Registering through your college collaboration — no subscription step needed.</p>
 <label><input type="checkbox" required style="width:auto"> I agree to receive course updates by email.</label><br><br>
 <button class="submit" type="submit">Register free</button></form>
-<p class="note">Already registered (for example on another device)? <button class="linkbtn" type="button" id="already">Unlock on this device</button></p>
+<p class="note">Already registered? <a href="login.html">Student login (one-time email link, no password)</a>. If the login link does not arrive, register again above with the same email — your registration will not be lost.</p>
 </div>
 
 <h2>Questions</h2>
@@ -174,7 +179,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
     if(!isRegistered())return;
     document.getElementById('done').hidden=false;
     var lock=document.querySelector('[data-lock]');
-    if(lock){lock.textContent='🔓 Unlocked for you';lock.classList.add('open')}
+    if(lock){lock.textContent='▶ Open preview — Module 1';lock.classList.add('open')}
     document.querySelectorAll('[data-register-cta]').forEach(function(a){a.textContent='▶ Watch Episode 1 premiere';a.href='https://youtu.be/TfSFC8uFu6A'});
   }
   document.getElementById('reg').addEventListener('submit',function(){
@@ -188,7 +193,8 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
     }catch(e){}
     setRegistered();
   });
-  document.getElementById('already').addEventListener('click',function(){try{localStorage.removeItem('cyber-registrant')}catch(e){}setRegistered();applyUnlock();document.getElementById('contents').scrollIntoView({behavior:'smooth'})});
+  var q=new URLSearchParams(location.search);
+  if(q.get('route')==='college'){var sb=document.getElementById('subscribeBox');if(sb){sb.hidden=true;sb.querySelectorAll('input').forEach(function(i){i.required=false;i.disabled=true})}var cn=document.getElementById('collegeNote');if(cn)cn.hidden=false;}
   if(new URLSearchParams(location.search).get('registered'))setRegistered();
   applyUnlock();
 })();
