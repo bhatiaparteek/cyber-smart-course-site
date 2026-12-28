@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn and Feel Labs">
+<meta property="og:title" content="Cyber Smart: Master Cybersecurity with AI — Free Course">
+<meta property="og:description" content="Free beginner cybersecurity course with hands-on labs by Prof. Parteek Bhatia, Learn and Feel Labs. Lab 1 completed — final certificate after all 10 labs.">
+<meta property="og:url" content="https://cyber.learnandfeellabs.com/lab.html">
+<meta property="og:image" content="https://cyber.learnandfeellabs.com/og-lab1-completed.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cyber Smart: Master Cybersecurity with AI — Free Course">
+<meta name="twitter:description" content="Free beginner cybersecurity course with hands-on labs by Prof. Parteek Bhatia, Learn and Feel Labs.">
+<meta name="twitter:image" content="https://cyber.learnandfeellabs.com/og-lab1-completed.png">
 <title>Operation Digital Shield • Cyber Smart Lab 01</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#182f43;background:#f2f5f7;overflow-wrap:anywhere}
@@ -58,6 +69,8 @@ footer{font-size:14px;padding:22px 0;color:#506679}.check{font-weight:450}.check
 <button class="secondary" id="clear">Clear progress</button></details>
 <section id="mission" aria-label="Active mission"></section>
 <div id="status" role="status" aria-live="polite"></div>
+
+<section id="deep-dive-reading"><div class="kicker">Optional · No marks</div><h2>Recommended reading — go deeper</h2><p>Finished the lab and want more? These trusted, free readings take each idea one step further. They are <b>optional</b> — no marks, no certificate condition. Start with the first link; each takes about 5–15 minutes.</p><ul><li><a href="https://www.cisa.gov/secure-yourself-your-family" target="_blank" rel="noopener"><b>CISA — Secure Yourself &amp; Your Family</b></a> — the four everyday habits behind this episode: phishing, passwords, MFA, updates.</li><li><a href="https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework" target="_blank" rel="noopener"><b>NIST — Cybersecurity Framework 2.0</b></a> — how organisations organise defence: Govern, Identify, Protect, Detect, Respond, Recover.</li><li><a href="https://www.nccoe.nist.gov/publication/1800-26/VolA/index.html" target="_blank" rel="noopener"><b>NIST — CIA triad and data integrity</b></a> — confidentiality, integrity and availability defined precisely, with a real integrity lab.</li></ul></section>
 <footer>Cyber Smart · Master Cybersecurity with AI<br>Created by Prof. Parteek Bhatia · Learn &amp; Feel Labs</footer>
 </div></main>
 <pre id="paper"></pre>
@@ -171,8 +184,8 @@ ${records.map((r,i)=>`<pre>${r}</pre><a class="link" target="_blank" rel="noopen
  q:[['How many character positions differ? Enter a number.',null,'1','Count only positions containing different characters.'],['How many marks higher is B than A? Enter a number.',null,'10','Subtract the original mark from the emailed mark.']]
 },
 {
- title:'Account timeline',heading:'Reconstruct the late-night alert',time:7,
- body:`<p>Filter the event log to Rahul. Identify the successful sign-in from the unfamiliar device and the next account change. All times are local on the same day. L numbers identify event rows.</p>
+ title:'Digital Shield Log Viewer',heading:'Reconstruct the late-night alert',time:7,
+ body:`<p>Open the <b>Digital Shield Log Viewer</b> below. Filter the event log to Rahul. Identify the successful sign-in from the unfamiliar device and the next account change. All times are local on the same day. L numbers identify event rows.</p>
 <label>Account filter<select id="filter"><option>All accounts</option><option>Rahul</option><option>Mira</option></select></label>
 <div class="scroll"><table><thead><tr><th>ID</th><th>Time</th><th>Account</th><th>Event</th></tr></thead><tbody id="rows"></tbody></table></div>
 <details><summary>Read the verified call record</summary><p>The help desk called Rahul using his registered number. He denied the late login and the recovery email change. He had checked his marks that afternoon.</p></details>`,
@@ -315,6 +328,24 @@ function reportForm(){
  <label>College / University<input id="certCollege" autocomplete="organization" maxlength="120"></label>
  <div class="actions"><button id="recordCompletion" type="button">Record completion</button></div>
  <p id="completionPanelStatus" role="status" aria-live="polite" class="note"></p>
+ <div id="linkedinShare" hidden style="background:#eef6f4;border:2px solid #0a66c2;border-radius:14px;padding:18px;margin:18px 0">
+  <h3 style="margin-top:0">5 · Share your progress on LinkedIn</h3>
+  <p class="note">Optional. This shares a <b>lab-completion</b> post — not a course certificate. The final certificate comes after all 10 labs.</p>
+  <label>Post text<textarea id="linkedinPostText" rows="11" readonly>I successfully completed Lab 1 of Cyber Smart: Master Cybersecurity with AI by Learn and Feel Labs. 🛡️
+
+In this hands-on lab, I practised identifying digital threats, verifying file integrity with SHA-256 hashes, and spotting tampered data using real cybersecurity tools.
+
+Excited to continue this free course and build practical cybersecurity skills, one lab at a time.
+
+Course link: https://cyber.learnandfeellabs.com/
+
+#CyberSmart #Cybersecurity #LearnAndFeelLabs #AI #StudentLearning</textarea></label>
+  <div class="actions">
+   <button id="copyLinkedinPost" type="button">1 · Copy post text</button>
+   <a class="link" style="background:#0a66c2" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcyber.learnandfeellabs.com%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial%26utm_campaign%3Dcyber_lab1_share" target="_blank" rel="noopener">2 · Share on LinkedIn</a>
+  </div>
+  <p class="note" id="copyLinkedinStatus" role="status" aria-live="polite">Copy the text first, then share on LinkedIn and paste it above the course link card. The course link is already inside the copied text, after “Course link:”.</p>
+ </div>
  <p class="note">Your file includes your report, answers, scores and checklist. Save it for your portfolio. You can finish the lab with any score.</p>`;
 }
 function complete(){return tasks.every((t,i)=>reviewed(i))}
@@ -331,7 +362,7 @@ function completionIdentity(){
  return registrant();
 }
 function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email||'')}
-function setCompletionStatus(text){const el=get('completionStatus');if(el)el.textContent=text;const panel=get('completionPanelStatus');if(panel)panel.textContent=text}
+function setCompletionStatus(text){const el=get('completionStatus');if(el)el.textContent=text;const panel=get('completionPanelStatus');if(panel)panel.textContent=text;const share=get('linkedinShare');if(share&&/completion recorded/.test(text||''))share.hidden=false}
 /* Reported/pending/cert-id records are maps keyed by student email, so shared browsers do not overwrite each other. */
 function reportedMap(){
  let raw=storedJSON(completionReportedKey)||{};if(typeof raw!=='object'||Array.isArray(raw))raw={};
@@ -533,6 +564,13 @@ function bindReport(){
   if(!complete()){setCompletionStatus('Complete all 7 missions first, then record completion.');return}
   maybeReportCompletion();
  };
+ get('copyLinkedinPost').onclick=async()=>{
+  const ta=get('linkedinPostText');const status=get('copyLinkedinStatus');
+  try{await navigator.clipboard.writeText(ta.value);status.textContent='✓ Copied. Now tap “2 · Share on LinkedIn”, paste the text above the course link card, then Post.'}
+  catch(e){ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}status.textContent=ok?'✓ Copied. Now tap “2 · Share on LinkedIn” and paste above the course link card.':'Text selected — press Copy, then tap “2 · Share on LinkedIn” and paste above the course link card.'}
+ };
+ if(Object.keys(reportedMap()).length)get('linkedinShare').hidden=false;
+
  refresh();
 }
 get('name').value=state.alias;
