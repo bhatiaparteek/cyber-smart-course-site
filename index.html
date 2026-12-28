@@ -149,10 +149,11 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <label>College / University<input name="college" autocomplete="organization"></label>
 <label>Country<input name="country" required autocomplete="country-name"></label>
 <label>Preferred language<select name="language"><option>English</option></select></label>
-<div id="subscribeBox"><p><strong>Before you register:</strong> please support the course —</p>
-<p>1. <a href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to Learn and Feel Labs on YouTube</a><br>
-2. <a href="https://whatsapp.com/channel/0029VbDxkHm1dAwD9RKAPF1n" target="_blank" rel="noopener">Join our WhatsApp Channel</a></p>
-<label><input type="checkbox" name="subscribed_confirmed" value="yes" required style="width:auto"> I have subscribed on YouTube and joined the WhatsApp Channel</label><br><br></div>
+<div id="subscribeBox"><p><strong>Before you register:</strong> please complete both free steps —</p>
+<p>1. <a id="youtubeSubscribeLink" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to Learn and Feel Labs on YouTube</a> <span id="youtubeStepStatus">— not opened yet</span><br>
+2. <a id="whatsappJoinLink" href="https://whatsapp.com/channel/0029VbDxkHm1dAwD9RKAPF1n" target="_blank" rel="noopener">Join our WhatsApp Channel</a> <span id="whatsappStepStatus">— not opened yet</span></p>
+<p class="note" id="subscribeHelp" aria-live="polite">The confirmation box below is locked for now. Open both links above, subscribe/join there, then come back to this page — the box will unlock so you can tick it. Already subscribed and joined? Just open both links once to unlock the box.</p>
+<label><input type="checkbox" id="subscribedConfirmed" name="subscribed_confirmed" value="yes" required disabled style="width:auto"> I have subscribed on YouTube and joined the WhatsApp Channel</label><br><br></div>
 <p class="note" id="collegeNote" hidden>Registering through your college collaboration — no subscription step needed.</p>
 <label><input type="checkbox" required style="width:auto"> I agree to receive course updates by email.</label><br><br>
 <button class="submit" type="submit">Register free</button></form>
@@ -192,6 +193,25 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
       }));
     }catch(e){}
     setRegistered();
+  });
+  var opened={youtube:false,whatsapp:false};
+  function updateSubscribeGate(){
+    var box=document.getElementById('subscribedConfirmed');
+    var help=document.getElementById('subscribeHelp');
+    if(!box||!help)return;
+    document.getElementById('youtubeStepStatus').textContent=opened.youtube?'✓ opened':'— not opened yet';
+    document.getElementById('whatsappStepStatus').textContent=opened.whatsapp?'✓ opened':'— not opened yet';
+    if(opened.youtube&&opened.whatsapp){box.disabled=false;help.textContent='Both links opened — thank you. Now tick the confirmation box below to finish registering.';}
+    else{box.disabled=true;box.checked=false;help.textContent='The confirmation box below is locked for now. Open '+(opened.youtube?'the WhatsApp Channel link':opened.whatsapp?'the YouTube subscribe link':'both links above')+', subscribe/join there, then come back to this page — the box will unlock so you can tick it. Already subscribed and joined? Just open both links once to unlock the box.';}
+  }
+  var yl=document.getElementById('youtubeSubscribeLink'),wl=document.getElementById('whatsappJoinLink');
+  if(yl)yl.addEventListener('click',function(){opened.youtube=true;updateSubscribeGate();});
+  if(wl)wl.addEventListener('click',function(){opened.whatsapp=true;updateSubscribeGate();});
+  updateSubscribeGate();
+  document.getElementById('reg').addEventListener('submit',function(e){
+    var q0=new URLSearchParams(location.search);
+    var box=document.getElementById('subscribedConfirmed');
+    if(q0.get('route')!=='college'&&box&&!box.checked){e.preventDefault();updateSubscribeGate();document.getElementById('subscribeHelp').scrollIntoView({behavior:'smooth',block:'center'});}
   });
   var q=new URLSearchParams(location.search);
   if(q.get('route')==='college'){var sb=document.getElementById('subscribeBox');if(sb){sb.hidden=true;sb.querySelectorAll('input').forEach(function(i){i.required=false;i.disabled=true})}var cn=document.getElementById('collegeNote');if(cn)cn.hidden=false;}
