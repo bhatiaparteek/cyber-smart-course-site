@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Smart for S J C Institute of Technology | Learn and Feel Labs</title>
+<meta name="description" content="Dedicated Cyber Smart registration page for students of S J C Institute of Technology. Free course, hands-on labs, joint certificate.">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:#10283c;background:#f2f5f7}
+header{background:#10283c;color:#fff;padding:16px 5vw;display:flex;gap:16px;align-items:center;flex-wrap:wrap}header img{width:54px;height:54px;border-radius:50%;object-fit:cover}header a{color:#ffd166;margin-left:auto;text-decoration:none;font-weight:650}
+.crest{width:54px;height:54px;border-radius:50%;background:#ffd166;color:#10283c;display:flex;align-items:center;justify-content:center;font-weight:900}
+.hero{padding:52px 5vw;background:linear-gradient(135deg,#10283c,#006c60);color:#fff}.hero h1{font-size:clamp(32px,6vw,54px);margin:.15em 0;line-height:1.05}.hero p{max-width:860px}
+.btn{display:inline-block;background:#ffd166;color:#10283c;padding:13px 22px;border-radius:10px;font-weight:750;text-decoration:none;margin:8px 8px 0 0}
+main{max-width:1040px;margin:auto;padding:34px 5vw 48px}h2{font-size:clamp(24px,3.4vw,34px);margin:36px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:#fff;border:1px solid #d3dfe3;border-radius:14px;padding:20px}.card b{color:#006c60}
+input,select{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #b9cbd2;border-radius:8px;font:inherit}input[readonly]{background:#eef6f4;font-weight:700}
+.reg{background:#fff;border:2px solid #006c60;border-radius:16px;padding:24px;margin-top:16px}
+button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-radius:10px;font-weight:750;cursor:pointer;font:inherit}
+.note{color:#476273;font-size:14px}footer{background:#10283c;color:#fff;padding:28px 5vw}footer a{color:#ffd166}
+.cert{margin:34px 0 10px;padding:32px clamp(22px,5vw,44px);text-align:center;color:#fff;background:linear-gradient(135deg,#10283c,#006c60);border:4px solid #ffd166;border-radius:20px}.cert h2{color:#ffd166;margin-top:0}
+</style></head><body>
+<header><img src="logo.jpg" alt="Learn and Feel Labs logo"><div class="crest" aria-hidden="true">SJC</div><div><strong>S J C Institute of Technology</strong><br>in collaboration with Learn and Feel Labs</div><a href="https://cyber.learnandfeellabs.com/">Cyber Smart home →</a></header>
+<section class="hero">
+<p>PROF. PARTEEK BHATIA · 25+ YEARS OF GLOBAL ACADEMIC EXPERIENCE</p>
+<h1>Cyber Smart for S J C Institute of Technology</h1>
+<p><strong>Master Cybersecurity with AI</strong> — a free, beginner-first course for SJC students: 10 episodes, hands-on browser labs, 27 named tools, no math and no software install. Episodes 2–10 are English only.</p>
+<p><strong>Start:</strong> after semester-end examinations, from <strong>15 February 2027</strong>. <strong>Faculty coordinator:</strong> Udaya Priya S, Assistant Professor, CSE. Expected strength: about 300 students.</p>
+<a class="btn" href="#register">Register free — SJC students</a>
+<a class="btn" href="https://cyber.learnandfeellabs.com/#contents">See all 10 episodes</a>
+</section>
+<main>
+<h2>How it works for SJC students</h2>
+<div class="grid">
+<div class="card"><b>1 · Register here</b><p>This page is only for S J C Institute of Technology students. Your institute name is pre-filled, so your registration is correctly recorded under SJC.</p></div>
+<div class="card"><b>2 · Learn online</b><p>Watch each episode, follow the actual-screen tool demo, then complete the hands-on lab. Browser tools only.</p></div>
+<div class="card"><b>3 · In-person quiz/exam</b><p>S J C Institute of Technology conducts the official in-person quiz/exam using the question bank provided by Learn and Feel Labs.</p></div>
+<div class="card"><b>4 · Joint certificate</b><p>Successful students receive a joint certificate from S J C Institute of Technology and Learn and Feel Labs. No fee at any stage.</p></div>
+</div>
+<section class="cert"><h2>Joint Certificate</h2><p>Complete all 10 episode labs with 70+ out of 100 in each lab and pass the institute's in-person quiz/exam to earn the joint certificate.</p></section>
+<h2 id="register">Register free — SJC students</h2>
+<div class="reg">
+<p>One registration covers the full series, labs and joint-certificate eligibility. Registering through your institute collaboration — no subscription step needed.</p>
+<form id="reg" action="https://formsubmit.co/parteek.bhatia@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Cyber Smart Series Registration — S J C Institute of Technology">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://cyber.learnandfeellabs.com/sjc.html?registered=1#register">
+<input type="hidden" name="source" value="sjc-dedicated-page">
+<input type="hidden" name="route" value="college">
+<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>College / University<input name="college" value="S J C Institute of Technology" readonly></label>
+<label>Country<input name="country" value="India" required autocomplete="country-name"></label>
+<label>Preferred language<select name="language"><option>English</option></select></label>
+<label><input type="checkbox" required style="width:auto"> I agree to receive course updates by email.</label><br><br>
+<button class="submit" type="submit">Register free</button></form>
+<p class="note" id="done" hidden><strong>✅ You are registered.</strong> Please watch Episode 1 first, then complete its lab. Your coordinator will share the start schedule after examinations.</p>
+<p class="note">Already registered? <a href="login.html">Student login (one-time email link, no password)</a>.</p>
+</div>
+<h2>Questions</h2>
+<div class="grid">
+<div class="card"><h3>Is it really free?</h3><p>Yes — episodes, labs, in-person quiz/exam and joint certificate carry no fee for SJC students.</p></div>
+<div class="card"><h3>When do we start?</h3><p>After semester-end examinations conclude on 15 February 2027. Your faculty coordinator, Udaya Priya S, will circulate the schedule.</p></div>
+<div class="card"><h3>What do I need?</h3><p>A phone or computer with internet and a browser. No software install and no math.</p></div>
+</div>
+</main>
+<footer>S J C Institute of Technology × Learn and Feel Labs · Prof. Parteek Bhatia · <a href="https://cyber.learnandfeellabs.com/">Cyber Smart</a></footer>
+<script>
+(function(){var q=new URLSearchParams(location.search);
+if(q.get('registered')){document.getElementById('done').hidden=false;try{localStorage.setItem('cyber-registered','1')}catch(e){}}
+document.getElementById('reg').addEventListener('submit',function(){try{var f=document.getElementById('reg');localStorage.setItem('cyber-registrant',JSON.stringify({name:(f.elements['name'].value||'').trim(),email:(f.elements['email'].value||'').trim(),college:'S J C Institute of Technology'}));localStorage.setItem('cyber-registered','1')}catch(e){}});
+})();
+</script></body></html>
