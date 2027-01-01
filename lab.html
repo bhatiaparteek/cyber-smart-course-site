@@ -78,12 +78,13 @@ footer{font-size:14px;padding:22px 0;color:#506679}.check{font-weight:450}.check
 <script>
 /* Episode 1 completion tracking: one report per student, resent only if score improves. */
 window.CyberCompletion=(function(){
-  var ENDPOINT='https://formsubmit.co/ajax/parteek.bhatia@gmail.com';
+  var ENDPOINT='https://api.web3forms.com/submit';
+  var ACCESS_KEY='REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
   function buildPayload(identity,score,certificateId,timestamp,completionId){
     return {
-      _subject:'Cyber Smart Episode 1 Lab Completed',
-      _template:'table',
-      _captcha:'false',
+      access_key:ACCESS_KEY,
+      subject:'Cyber Smart Episode 1 Lab Completed',
+      from_name:'Cyber Smart — Learn and Feel Labs',
       event:'episode1_lab_completed',
       episode:1,
       name:identity.name||'',
@@ -111,7 +112,7 @@ window.CyberCompletion=(function(){
       if(!r.ok) throw new Error('HTTP '+r.status);
       return r.json();
     }).then(function(data){
-      if(!data||!(data.success===true||data.success==='true')) throw new Error('FormSubmit did not confirm');
+      if(!data||!(data.success===true||data.success==='true')) throw new Error('Web3Forms did not confirm');
       return data;
     });
   }
@@ -322,7 +323,7 @@ function reportForm(){
  <div class="actions"><button id="download">Download draft</button><button id="print" class="secondary">Print / Save PDF</button></div>
 
  <h3 id="completionHeading">4 · Record completion</h3>
- <p class="note">When all 7 missions are complete, your name, email, college, score, completion ID and timestamp are sent via FormSubmit to Learn and Feel Labs so your Episode 1 completion can be counted toward the final certificate. No certificate is generated for Episode 1 alone — the one final course certificate is generated only after completing all 10 episode labs (70+ out of 100 in each lab). Your details are also saved in this browser; use Clear progress on a shared computer.</p>
+ <p class="note">When all 7 missions are complete, your name, email, college, score, completion ID and timestamp are sent to Learn and Feel Labs so your Episode 1 completion can be counted toward the final certificate. No certificate is generated for Episode 1 alone — the one final course certificate is generated only after completing all 10 episode labs (70+ out of 100 in each lab). Your details are also saved in this browser; use Clear progress on a shared computer.</p>
  <label>Full name for completion record<input id="certName" autocomplete="name" maxlength="80"></label>
  <label>Email<input id="certEmail" type="email" autocomplete="email" maxlength="120"></label>
  <label>College / University<input id="certCollege" autocomplete="organization" maxlength="120"></label>
