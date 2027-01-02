@@ -47,7 +47,7 @@ footer{font-size:14px;padding:22px 0;color:#506679}.check{font-weight:450}.check
 @media print{main{display:none}#paper{display:block;background:white;color:black;white-space:pre-wrap;font:12pt/1.5 system-ui}body{background:white}}
 </style>
 </head>
-<body><div id="gate" style="position:fixed;inset:0;background:#10283c;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1>Cyber Smart — Episode 1 Lab</h1><p>Operation Digital Shield · 7 missions · 100 marks · completion counts toward the final certificate after all 10 labs</p><p>Learning is open for everyone. Please register free so your lab progress and certificate are recorded, watch the Episode 1 videos first, then do this lab.</p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://youtu.be/TfSFC8uFu6A" target="_blank">▶ Watch Episode 1 premiere video</a></p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank">Subscribe on YouTube</a></p><p><a style="color:#ffd166" href="index.html#register">Register free so your progress and certificate are recorded</a></p><button onclick="try{localStorage.setItem('cyber-lab-started','1')}catch(e){}document.getElementById('gate').remove()" style="background:#006c60;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer">I have watched the Episode 1 videos — Start Lab</button><p style="opacity:.8">Honest note: YouTube does not let websites verify subscriptions.</p></div></div><script>try{if(localStorage.getItem('cyber-lab-started'))document.getElementById('gate').remove()}catch(e){}</script>
+<body><div id="gate" style="position:fixed;inset:0;background:#10283c;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1>Cyber Smart — Episode 1 Lab</h1><p>Operation Digital Shield · 7 missions · 100 marks · completion counts toward the final certificate after all 10 labs</p><p>Learning is open for everyone. Please register free so your lab progress and certificate are recorded, watch the Episode 1 videos first, then do this lab.</p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://youtu.be/TfSFC8uFu6A" target="_blank">▶ Watch Episode 1 premiere (Hindi)</a></p><p><a style="color:#ffd166" href="https://youtu.be/_zMSo81rNpM" target="_blank">Watch Part 1 (English)</a> · <a style="color:#ffd166" href="https://youtu.be/4Mn458ZmuO8" target="_blank">Watch Part 2 (English)</a> · <a style="color:#ffd166" href="https://youtu.be/lXCx0Bk28Zc" target="_blank">Watch Part 2 (Hindi)</a></p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank">Subscribe on YouTube</a></p><p><a style="color:#ffd166" href="index.html#register">Register free so your progress and certificate are recorded</a></p><button onclick="try{localStorage.setItem('cyber-lab-started','1')}catch(e){}document.getElementById('gate').remove()" style="background:#006c60;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer">I have watched the Episode 1 videos — Start Lab</button><p style="opacity:.8">Honest note: YouTube does not let websites verify subscriptions.</p></div></div><script>try{if(localStorage.getItem('cyber-lab-started'))document.getElementById('gate').remove()}catch(e){}</script>
 <main>
 <aside><div class="brand">CYBER <span>SMART</span></div><small>Practical lab · Module 01</small>
 <p id="progressText"></p><progress max="7" id="progress" aria-label="Missions reviewed"></progress>
@@ -164,7 +164,7 @@ const tasks=[
 {
  title:'SHA-256 integrity',heading:'Fingerprint the two record extracts',time:8,
  body:`<p>A SHA-256 digest is a 64-character hexadecimal fingerprint of input bytes. A is a trusted registrar extract. B is the emailed extract. We are checking these exact single lines, including separators, without a trailing newline.</p>
-<p>Open each preconfigured CyberChef recipe. Confirm the Input matches the line here. Copy the complete Output into its corresponding box. If you see an empty recipe, add SHA2 with 256 bits and paste the exact line into Input.</p>
+<p>Open each preconfigured CyberChef recipe. Confirm the Input matches the line here. Copy the complete Output into its corresponding box. If you see an empty recipe, add SHA2 with 256 bits and paste the exact line into Input.</p><p>On a phone, copying 64 characters is hard — use the local fallback instead, same evidence and same marks: <button type="button" class="secondary" data-fillhash="0">Compute A locally and fill</button> <button type="button" class="secondary" data-fillhash="1">Compute B locally and fill</button></p>
 ${records.map((r,i)=>`<pre>${r}</pre><a class="link" target="_blank" rel="noopener" href="https://gchq.github.io/CyberChef/#recipe=SHA2(256,64,160)&amp;input=${btoa(r).replace(/=/g,'')}">Run ${i?'B · Attachment':'A · Registrar'} ↗</a>`).join('')}
 <details><summary>Local fallback and repeat experiment</summary><p>Type either record here. Hash it, then add a single space and run it again. Observe how exact formatting affects the output.</p><input aria-label="Local hash input" id="sample" value="Rahul|CS|82"><div class="actions"><button id="digest">Compute SHA-256</button></div><code id="computed"></code></details>`,
  hint:'A newline or extra space will change the digest. A mismatch says nothing about who edited a record.',
@@ -282,6 +282,15 @@ function render(){
   get('status').textContent='Mission score '+points(i)+'/'+max(i)+' · '+(points(i)===max(i)?'Ready for the next mission.':'Review the hints above and retry.');
  };
  get('next').onclick=()=>go(i+1);
+ if(i===2)document.querySelectorAll('[data-fillhash]').forEach(btn=>btn.onclick=async()=>{
+  const idx=Number(btn.dataset.fillhash);
+  try{
+   const result=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(records[idx]));
+   const hex=Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,'0')).join('');
+   const input=get('q'+idx);input.value=hex;input.dispatchEvent(new Event('input'));
+   get('status').textContent='Local SHA-256 for record '+(idx?'B':'A')+' filled in — same evidence, same marks as the CyberChef route.';
+  }catch{get('status').textContent='Local hashing unavailable in this browser. Use the CyberChef links.'}
+ });
  if(i===2)get('digest').onclick=async()=>{
   try{
    const bytes=new TextEncoder().encode(get('sample').value);
@@ -323,15 +332,17 @@ function reportForm(){
  <div class="actions"><button id="download">Download draft</button><button id="print" class="secondary">Print / Save PDF</button></div>
 
  <h3 id="completionHeading">4 · Send your lab result</h3>
- <p class="note">When all 7 missions are complete, enter your name, email and college below and send your result: name, email, college, episode, score, completion ID and timestamp are emailed to Learn and Feel Labs for tracking toward the final certificate. This works whether or not you registered. Below 70? You can retake — your best score counts. No certificate is generated for Episode 1 alone — the one final course certificate is generated only after completing all 10 episode labs (70+ out of 100 in each lab). Your details are also saved in this browser; use Clear progress on a shared computer.</p>
+ <p class="note">When all 7 missions are complete, enter your name, email and college below and send your result: name, email, college, episode, score, completion ID and timestamp are emailed to Learn and Feel Labs for tracking toward the final certificate. Register free so your progress and certificate are recorded — if you have not registered yet, please <a href="index.html#register">register free first</a>, then send your result with the same name and email. Below 70? You can retake — your best score counts. No certificate is generated for Episode 1 alone — after you complete all 10 episode labs (70+ out of 100 in each lab) and all 10 results are received and verified, your one final course certificate is generated with your registered name and emailed to you. Your details are also saved in this browser; use Clear progress on a shared computer. <strong>Please also download a copy of your completed report above, or take a screenshot of your completion result (name, episode, score and date), and keep it on your own device as your personal record.</strong> If the result email fails or a record is missing, we may ask you to share that copy or screenshot for verification before your certificate is issued.</p>
  <label>Full name for completion record<input id="certName" autocomplete="name" maxlength="80"></label>
  <label>Email<input id="certEmail" type="email" autocomplete="email" maxlength="120"></label>
  <label>College / University<input id="certCollege" autocomplete="organization" maxlength="120"></label>
  <div class="actions"><button id="recordCompletion" type="button">Record completion</button></div>
  <p id="completionPanelStatus" role="status" aria-live="polite" class="note"></p>
+ <div class="evidence"><b>Keep your own completion record.</b> After sending your result, please download a copy of your completion record below — or take a screenshot of this completion screen showing your <b>name, episode, score and date</b> — and keep it safe on your own device. If a result email fails or a record is missing, we may ask you to share that copy or screenshot for certificate verification.
+ <div class="actions"><button id="downloadRecord" type="button" class="secondary">Download my completion record (.txt)</button><button id="printRecord" type="button" class="secondary">Print / save this page as PDF</button></div></div>
  <div id="linkedinShare" hidden style="background:#eef6f4;border:2px solid #0a66c2;border-radius:14px;padding:18px;margin:18px 0">
   <h3 style="margin-top:0">5 · Share your progress on LinkedIn</h3>
-  <p class="note">Optional. This shares a <b>lab-completion</b> post — not a course certificate. The final certificate comes after all 10 labs.</p>
+  <p class="note">Optional. This shares a <b>lab-completion</b> post — not a course certificate. The final certificate is generated and emailed to you after all 10 lab results are received and verified.</p>
   <label>Post text<textarea id="linkedinPostText" rows="11" readonly>I successfully completed Lab 1 of Cyber Smart: Master Cybersecurity with AI by Learn and Feel Labs. 🛡️
 
 In this hands-on lab, I practised identifying digital threats, verifying file integrity with SHA-256 hashes, and spotting tampered data using real cybersecurity tools.
@@ -396,7 +407,7 @@ function sendCompletionPayload(payload,force){
  const incomingScore=payload.score;
  if(existing&&existing.payload)payload=mergeCompletionPayloads(existing.payload,payload);
  if(!force&&existing&&existing.payload&&existing.payload.score===incomingScore&&existing.payload.name===payload.name&&existing.payload.college===payload.college&&Date.now()-(existing.lastAttempt||0)<15000){
-   setCompletionStatus('Episode 1 complete — completion recording will retry. Final certificate after all 10 labs.');
+   setCompletionStatus('Episode 1 complete — completion recording will retry. Final certificate is generated and emailed after all 10 lab results are received and verified.');
    return Promise.resolve(false);
  }
  if(completionInFlight){
@@ -423,11 +434,11 @@ function sendCompletionPayload(payload,force){
   const p2=pendingMap();
   if(p2[emailKey]&&p2[emailKey].payload&&p2[emailKey].payload.score===payload.score&&p2[emailKey].payload.timestamp===payload.timestamp)delete p2[emailKey];
   storeJSON(completionPendingKey,Object.keys(p2).length?p2:null);
-  setCompletionStatus('Result sent ✓ Episode 1 lab score: '+payload.score+'/100.'+(payload.score>=70?' Passed (70+). Final certificate after all 10 labs.':' Below 70 — please retake the lab; your best score counts.')+(wroteReported?'':' This device could not save the record, so it may be sent again.'));
+  setCompletionStatus('Result sent ✓ Episode 1 lab score: '+payload.score+'/100.'+(payload.score>=70?' Passed (70+). Final certificate is generated and emailed after all 10 lab results are received and verified.':' Below 70 — please retake the lab; your best score counts.')+(wroteReported?'':' This device could not save the record, so it may be sent again.'));
   return true;
  }).catch(()=>{
   if(generation!==completionGeneration)return false;
-  setCompletionStatus(saved?'Episode 1 complete — completion recording will retry. Final certificate after all 10 labs.':'Episode 1 complete — completion could not be recorded or saved for retry on this device. Final certificate after all 10 labs.');
+  setCompletionStatus(saved?'Episode 1 complete — completion recording will retry. Final certificate is generated and emailed after all 10 lab results are received and verified.':'Episode 1 complete — completion could not be recorded or saved for retry on this device. Final certificate is generated and emailed after all 10 lab results are received and verified.');
   return false;
  }).finally(()=>{
   completionInFlight=false;completionInFlightPayload=null;
@@ -438,7 +449,7 @@ function sendCompletionPayload(payload,force){
     if(rep&&!window.CyberCompletion.shouldReport(rep,q.email,q.score,q)){
      const pm=pendingMap();
      if(pm[qk]&&pm[qk].payload&&pm[qk].payload.timestamp===q.timestamp){delete pm[qk];storeJSON(completionPendingKey,Object.keys(pm).length?pm:null)}
-     setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate after all 10 labs at 70+.');continue;
+     setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate is generated and emailed after all 10 lab results (70+ each) are received and verified.');continue;
     }
     sendCompletionPayload(q,true);break;
    }
@@ -451,7 +462,7 @@ function maybeReportCompletion(){
  identity.name=identity.name.slice(0,80);identity.email=identity.email.slice(0,120);identity.college=identity.college.slice(0,120);
  const score=auto()+points(6);
  if(!identity.name||!validEmail(identity.email)){
-  setCompletionStatus('Episode 1 lab complete. Enter your name and email in Mission 7 to record completion toward the final certificate (after all 10 labs).');
+  setCompletionStatus('Episode 1 lab complete. Enter your name and email in Mission 7 to record completion toward the final certificate (generated and emailed after all 10 lab results are verified).');
   return Promise.resolve(false);
  }
  const reported=reportedMap()[identity.email.toLowerCase()];
@@ -459,7 +470,7 @@ function maybeReportCompletion(){
  const pendingPayload=pendingEntry&&pendingEntry.payload;
  const pendingUncovered=pendingPayload&&window.CyberCompletion.shouldReport(reported,identity.email,pendingPayload.score,pendingPayload);
  if(!pendingUncovered&&!window.CyberCompletion.shouldReport(reported,identity.email,score,identity)){
-  setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate after all 10 labs at 70+.');
+  setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate is generated and emailed after all 10 lab results (70+ each) are received and verified.');
   return Promise.resolve(true);
  }
  const effectiveScore=reported?Math.max(score,Number(reported.score||0)):score;
@@ -469,7 +480,7 @@ function maybeReportCompletion(){
  if(reported&&!window.CyberCompletion.shouldReport(reported,identity.email,payload.score,payload)){
   const pm=pendingMap();delete pm[identity.email.toLowerCase()];
   storeJSON(completionPendingKey,Object.keys(pm).length?pm:null);
-  setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate after all 10 labs at 70+.');
+  setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate is generated and emailed after all 10 lab results (70+ each) are received and verified.');
   return Promise.resolve(true);
  }
  return sendCompletionPayload(payload,!!pendingUncovered);
@@ -558,6 +569,30 @@ function bindReport(){
    if(identity.name&&validEmail(identity.email))storeJSON('cyber-registrant',identity);
   };
  });
+ get('printRecord').onclick=()=>window.print();
+ get('downloadRecord').onclick=()=>{
+  const idn=completionIdentity();
+  const s=auto()+points(6);
+  const lines=['CYBER SMART — LAB COMPLETION RECORD','',
+   'Name: '+(idn.name||'(enter your name above)'),
+   'Email: '+(idn.email||'(enter your email above)'),
+   'College / University: '+(idn.college||''),
+   'Episode: 1',
+   'Score: '+s+' / 100'+(s>=70?' (passed, 70+)':' (below 70 — retake; best score counts)'),
+   'Date: '+new Date().toISOString().slice(0,10),
+   'Completion ID: '+(validEmail(idn.email)?completionIdFor(idn.email):'(send your result first)'),'',
+   'Keep this copy safe on your own device. If a result email fails or a record is missing,',
+   'Learn and Feel Labs may ask you to share this copy (or a screenshot showing name, episode,',
+   'score and date) for certificate verification.','',
+   'Final certificate: generated with your registered name only and emailed to you after all 10',
+   'episode labs are complete (70+ in each) and all 10 lab result emails are received and verified.',
+   'There is no instant certificate download and no per-episode certificate.','',
+   'Cyber Smart — Master Cybersecurity with AI · Learn and Feel Labs · Prof. Parteek Bhatia'];
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+  a.download='cyber-smart-ep1-completion-record.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ };
  get('recordCompletion').onclick=()=>{
   if(!complete()){setCompletionStatus('Complete all 7 missions first, then record completion.');return}
   maybeReportCompletion();
@@ -586,7 +621,7 @@ get('clear').onclick=()=>{
 render();
 retryPendingCompletion();
 if(complete()){const idn=completionIdentity();const rep=idn.email?reportedMap()[idn.email.toLowerCase()]:null;
- if(rep&&!window.CyberCompletion.shouldReport(rep,idn.email,auto()+points(6),idn))setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate after all 10 labs at 70+.');
- else if(!storedJSON(completionPendingKey))setCompletionStatus('Episode 1 lab complete. Use Mission 7, section 4, to record your completion toward the final certificate after all 10 labs.');}
+ if(rep&&!window.CyberCompletion.shouldReport(rep,idn.email,auto()+points(6),idn))setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate is generated and emailed after all 10 lab results (70+ each) are received and verified.');
+ else if(!storedJSON(completionPendingKey))setCompletionStatus('Episode 1 lab complete. Use Mission 7, section 4, to record your completion toward the final certificate, which is generated and emailed after all 10 lab results are verified.');}
 </script>
 </body></html>
