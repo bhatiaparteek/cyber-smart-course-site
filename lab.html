@@ -47,7 +47,7 @@ footer{font-size:14px;padding:22px 0;color:#506679}.check{font-weight:450}.check
 @media print{main{display:none}#paper{display:block;background:white;color:black;white-space:pre-wrap;font:12pt/1.5 system-ui}body{background:white}}
 </style>
 </head>
-<body><div id="gate" style="position:fixed;inset:0;background:#10283c;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1>Cyber Smart — Episode 1 Lab</h1><p>Operation Digital Shield · 7 missions · 100 marks · completion counts toward the final certificate after all 10 labs</p><p>For registered students — please watch the Episode 1 videos first, then do this lab.</p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://youtu.be/TfSFC8uFu6A" target="_blank">▶ Watch Episode 1 premiere video</a></p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank">Subscribe on YouTube</a></p><p><a style="color:#ffd166" href="index.html#register">Register free</a></p><button onclick="try{localStorage.setItem('cyber-lab-unlocked','1')}catch(e){}document.getElementById('gate').remove()" style="background:#006c60;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer">I have watched the Episode 1 videos — Start Lab</button><p style="opacity:.8">Honest note: YouTube does not let websites verify subscriptions.</p></div></div><script>try{if(localStorage.getItem('cyber-lab-unlocked'))document.getElementById('gate').remove()}catch(e){}</script>
+<body><div id="gate" style="position:fixed;inset:0;background:#10283c;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1>Cyber Smart — Episode 1 Lab</h1><p>Operation Digital Shield · 7 missions · 100 marks · completion counts toward the final certificate after all 10 labs</p><p>Free and open for everyone — no registration needed. Please watch the Episode 1 videos first, then do this lab.</p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://youtu.be/TfSFC8uFu6A" target="_blank">▶ Watch Episode 1 premiere video</a></p><p><a style="background:#ffd166;color:#10283c;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank">Subscribe on YouTube</a></p><p><a style="color:#ffd166" href="index.html#register">Optional: register for weekly reminders</a></p><button onclick="try{localStorage.setItem('cyber-lab-started','1')}catch(e){}document.getElementById('gate').remove()" style="background:#006c60;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer">I have watched the Episode 1 videos — Start Lab</button><p style="opacity:.8">Honest note: YouTube does not let websites verify subscriptions.</p></div></div><script>try{if(localStorage.getItem('cyber-lab-started'))document.getElementById('gate').remove()}catch(e){}</script>
 <main>
 <aside><div class="brand">CYBER <span>SMART</span></div><small>Practical lab · Module 01</small>
 <p id="progressText"></p><progress max="7" id="progress" aria-label="Missions reviewed"></progress>
@@ -83,7 +83,7 @@ window.CyberCompletion=(function(){
   function buildPayload(identity,score,certificateId,timestamp,completionId){
     return {
       access_key:ACCESS_KEY,
-      subject:'Cyber Smart Episode 1 Lab Completed',
+      subject:'Cyber Smart Lab Result — Episode 1',
       from_name:'Cyber Smart — Learn and Feel Labs',
       event:'episode1_lab_completed',
       episode:1,
@@ -322,8 +322,8 @@ function reportForm(){
  <p id="ready" role="status" class="evidence"></p>
  <div class="actions"><button id="download">Download draft</button><button id="print" class="secondary">Print / Save PDF</button></div>
 
- <h3 id="completionHeading">4 · Record completion</h3>
- <p class="note">When all 7 missions are complete, your name, email, college, score, completion ID and timestamp are sent to Learn and Feel Labs so your Episode 1 completion can be counted toward the final certificate. No certificate is generated for Episode 1 alone — the one final course certificate is generated only after completing all 10 episode labs (70+ out of 100 in each lab). Your details are also saved in this browser; use Clear progress on a shared computer.</p>
+ <h3 id="completionHeading">4 · Send your lab result</h3>
+ <p class="note">When all 7 missions are complete, enter your name, email and college below and send your result: name, email, college, episode, score, completion ID and timestamp are emailed to Learn and Feel Labs for tracking toward the final certificate. This works whether or not you registered. Below 70? You can retake — your best score counts. No certificate is generated for Episode 1 alone — the one final course certificate is generated only after completing all 10 episode labs (70+ out of 100 in each lab). Your details are also saved in this browser; use Clear progress on a shared computer.</p>
  <label>Full name for completion record<input id="certName" autocomplete="name" maxlength="80"></label>
  <label>Email<input id="certEmail" type="email" autocomplete="email" maxlength="120"></label>
  <label>College / University<input id="certCollege" autocomplete="organization" maxlength="120"></label>
@@ -416,13 +416,14 @@ function sendCompletionPayload(payload,force){
  setCompletionStatus('Recording completion…');
  return window.CyberCompletion.send(payload).then(()=>{
   if(generation!==completionGeneration)return false;
+  try{var ls=JSON.parse(localStorage.getItem('cyber-lab-scores')||'{}');if(!(ls[1]>=payload.score))ls[1]=payload.score;localStorage.setItem('cyber-lab-scores',JSON.stringify(ls));}catch(e){}
   const reported=reportedMap();
   reported[emailKey]={score:payload.score,certificate_id:payload.certificate_id,name:payload.name,college:payload.college,timestamp:payload.timestamp};
   const wroteReported=storeJSON(completionReportedKey,reported);
   const p2=pendingMap();
   if(p2[emailKey]&&p2[emailKey].payload&&p2[emailKey].payload.score===payload.score&&p2[emailKey].payload.timestamp===payload.timestamp)delete p2[emailKey];
   storeJSON(completionPendingKey,Object.keys(p2).length?p2:null);
-  setCompletionStatus(wroteReported?'Episode 1 complete — completion recorded. Final certificate after all 10 labs.':'Episode 1 complete — completion recorded, but this device could not save the record, so it may be sent again. Final certificate after all 10 labs.');
+  setCompletionStatus('Result sent ✓ Episode 1 lab score: '+payload.score+'/100.'+(payload.score>=70?' Passed (70+). Final certificate after all 10 labs.':' Below 70 — please retake the lab; your best score counts.')+(wroteReported?'':' This device could not save the record, so it may be sent again.'));
   return true;
  }).catch(()=>{
   if(generation!==completionGeneration)return false;
@@ -437,7 +438,7 @@ function sendCompletionPayload(payload,force){
     if(rep&&!window.CyberCompletion.shouldReport(rep,q.email,q.score,q)){
      const pm=pendingMap();
      if(pm[qk]&&pm[qk].payload&&pm[qk].payload.timestamp===q.timestamp){delete pm[qk];storeJSON(completionPendingKey,Object.keys(pm).length?pm:null)}
-     setCompletionStatus('Episode 1 complete — completion recorded. Final certificate after all 10 labs.');continue;
+     setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate after all 10 labs at 70+.');continue;
     }
     sendCompletionPayload(q,true);break;
    }
@@ -446,8 +447,6 @@ function sendCompletionPayload(payload,force){
 }
 function maybeReportCompletion(){
  if(!complete())return Promise.resolve(false);
- let registered=false;try{registered=localStorage.getItem('cyber-registered')==='1'}catch{}
- if(!registered){setCompletionStatus('Please register free first, then record your completion.');return Promise.resolve(false)}
  const identity=completionIdentity();
  identity.name=identity.name.slice(0,80);identity.email=identity.email.slice(0,120);identity.college=identity.college.slice(0,120);
  const score=auto()+points(6);
@@ -460,7 +459,7 @@ function maybeReportCompletion(){
  const pendingPayload=pendingEntry&&pendingEntry.payload;
  const pendingUncovered=pendingPayload&&window.CyberCompletion.shouldReport(reported,identity.email,pendingPayload.score,pendingPayload);
  if(!pendingUncovered&&!window.CyberCompletion.shouldReport(reported,identity.email,score,identity)){
-  setCompletionStatus('Episode 1 complete — completion recorded. Final certificate after all 10 labs.');
+  setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate after all 10 labs at 70+.');
   return Promise.resolve(true);
  }
  const effectiveScore=reported?Math.max(score,Number(reported.score||0)):score;
@@ -470,14 +469,12 @@ function maybeReportCompletion(){
  if(reported&&!window.CyberCompletion.shouldReport(reported,identity.email,payload.score,payload)){
   const pm=pendingMap();delete pm[identity.email.toLowerCase()];
   storeJSON(completionPendingKey,Object.keys(pm).length?pm:null);
-  setCompletionStatus('Episode 1 complete — completion recorded. Final certificate after all 10 labs.');
+  setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate after all 10 labs at 70+.');
   return Promise.resolve(true);
  }
  return sendCompletionPayload(payload,!!pendingUncovered);
 }
 function retryPendingCompletion(){
- let registered=false;try{registered=localStorage.getItem('cyber-registered')==='1'}catch{}
- if(!registered)return;
  const pending=pendingMap();
  Object.keys(pending).forEach(k=>{
   const entry=pending[k];const payload=entry&&entry.payload;
@@ -530,8 +527,8 @@ function bindReport(){
   if(!reviewed(6))steps.push('Review the checklist and select Confirm self-assessment.');
   get('ready').textContent=complete()?'Complete · 7 of 7 missions reviewed · '+(auto()+points(6))+'/100. Your report is ready to save.':'Draft · '+steps.join(' ');
   get('download').textContent=complete()?'Download completed report':'Download draft';
-  const rc=get('recordCompletion');if(rc)rc.textContent='Record completion';
-  const ch=get('completionHeading');if(ch)ch.textContent='4 · Record completion';
+  const rc=get('recordCompletion');if(rc)rc.textContent='Send my lab result';
+  const ch=get('completionHeading');if(ch)ch.textContent='4 · Send your lab result';
  }
  note.oninput=()=>{state.note=note.value;state.checked[6]=false;refresh()};
  rubric.forEach((r,j)=>{
@@ -577,10 +574,10 @@ function bindReport(){
 get('name').value=state.alias;
 get('name').oninput=e=>{state.alias=e.target.value;save()};
 get('clear').onclick=()=>{
- if(confirm('Clear this case on this device? This also removes your saved identity, registration unlock and completion records on this device.')){
+ if(confirm('Clear this case on this device? This also removes your saved identity and completion records on this device.')){
   state={page:0,alias:'',answers:{},checked:{},note:'',criteria:[]};
   completionGeneration++;completionQueued=[];
-  [completionReportedKey,completionPendingKey,'cyber-registrant','cyber-ep1-certificate-ids','cyber-ep1-completion-ids','cyber-registered','cyber-lab-unlocked'].forEach(k=>storeJSON(k,null));
+  [completionReportedKey,completionPendingKey,'cyber-registrant','cyber-ep1-certificate-ids','cyber-ep1-completion-ids','cyber-lab-started'].forEach(k=>storeJSON(k,null));
   setCompletionStatus('');
   get('name').value='';get('paper').textContent='';render();
   try{location.reload()}catch{}
@@ -589,29 +586,7 @@ get('clear').onclick=()=>{
 render();
 retryPendingCompletion();
 if(complete()){const idn=completionIdentity();const rep=idn.email?reportedMap()[idn.email.toLowerCase()]:null;
- if(rep&&!window.CyberCompletion.shouldReport(rep,idn.email,auto()+points(6),idn))setCompletionStatus('Episode 1 complete — completion recorded. Final certificate after all 10 labs.');
+ if(rep&&!window.CyberCompletion.shouldReport(rep,idn.email,auto()+points(6),idn))setCompletionStatus('Result sent ✓ Your best Episode 1 score is recorded. Final certificate after all 10 labs at 70+.');
  else if(!storedJSON(completionPendingKey))setCompletionStatus('Episode 1 lab complete. Use Mission 7, section 4, to record your completion toward the final certificate after all 10 labs.');}
-</script>
-<script>
-/* Registration gate: course access unlocks after free registration on the course page. */
-(function(){
-  var ok=false; try{ok=localStorage.getItem('cyber-registered')==='1'}catch(e){}
-  if(ok) return;
-  var d=document.createElement('div');
-  d.setAttribute('role','dialog'); d.setAttribute('aria-label','Registration required');
-  d.style.cssText='position:fixed;inset:0;background:rgba(16,40,60,.96);color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.6 system-ui,sans-serif;text-align:center';
-  d.innerHTML='<div style="max-width:560px"><div style="font-size:44px">🔒</div><h1 style="margin:.3em 0">This lab is locked</h1>'
-    +'<p>Please watch the Episode 1 premiere video first, then do the lab. Cyber Smart labs are free for registered students.</p>'
-    +'<p><a href="https://youtu.be/TfSFC8uFu6A" style="display:inline-block;background:#fff;color:#10283c;padding:13px 22px;border-radius:10px;font-weight:750;text-decoration:none">▶ Watch Episode 1 premiere</a></p>'
-    +'<p><a href="./#register" style="display:inline-block;background:#ffd166;color:#10283c;padding:13px 22px;border-radius:10px;font-weight:750;text-decoration:none">Register free to unlock</a></p>'
-    +'<p><a href="./#contents" style="color:#ffd166">See all course contents</a></p>'
-    +'<p style="font-size:14px;color:#bcd2dd">Already registered on another device? <button id="cyber-already" style="background:none;border:0;color:#ffd166;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Unlock on this device</button></p></div>';
-  document.body.appendChild(d);
-  document.body.style.overflow='hidden';
-  document.getElementById('cyber-already').onclick=function(){
-    try{localStorage.removeItem('cyber-registrant');localStorage.setItem('cyber-registered','1')}catch(e){}
-    d.remove(); document.body.style.overflow='';
-  };
-})();
 </script>
 </body></html>

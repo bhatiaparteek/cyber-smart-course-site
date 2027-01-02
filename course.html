@@ -1,24 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber Smart — My Course | Learn and Feel Labs</title>
-<style>body{font-family:system-ui,sans-serif;background:#0b1f3a;color:#eef4ff;margin:0;padding:24px}
-.wrap{max-width:860px;margin:auto}.ep{background:#12294d;border-radius:14px;padding:20px;margin:16px 0}
-a{color:#ffd94d}.lock{color:#bcd0ee}button{background:#f2b705;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer}</style></head><body>
-<div class="wrap"><h1>My Cyber Smart course</h1><p id="who">Loading…</p>
-<div class="ep"><h2>Module 1 — Foundations (open preview)</h2>
-<p><a href="https://youtu.be/_zMSo81rNpM">Watch Part 1 (English)</a> ·
-<a href="https://youtu.be/4Mn458ZmuO8">Watch Part 2 (English)</a> ·
-<a href="./lab.html">Open Episode 1 Lab</a></p></div>
-<div id="eps"></div><button id="out">Log out</button></div>
-<script src="auth-config.js"></script><script>
-const API=window.CYBER_API_BASE||'';
-(async()=>{if(!API){who.innerHTML='Module 1 is open below. Modules 2–10 open for registered students on their unlock dates — <a href="./#register">register free</a> or <a href="login.html">student login</a>.';return;}const me=await fetch(API+'/api/me',{credentials:'include'});
-if(!me.ok){location.href='login.html';return;}
-const s=await me.json();who.textContent='Logged in as '+s.email;
-const d=await (await fetch(API+'/api/episodes',{credentials:'include'})).json();
-eps.innerHTML=d.episodes.map(ep=>`<div class="ep"><h2>Module ${ep.n} — ${ep.title}</h2>`+
-(ep.unlocked?ep.videos.map(v=>`<p>▶ <a href="${v.url}">${v.label}</a></p>`).join('')+
-(ep.lab?`<p><a href="./${ep.lab}">Open lab</a>${ep.labScore!=null?' · Best score: '+ep.labScore+'/100':''}</p>`:'')
-:`<p class="lock">🔒 Unlocks ${new Date(ep.unlockUtc).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} IST for registered students.</p>`)+'</div>').join('');})();
-out.onclick=async()=>{await fetch(API+'/api/logout',{method:'POST',credentials:'include'});location.href='login.html';};
-</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Smart — No Login Needed | Learn and Feel Labs</title>
+<style>body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#10283c;background:#f2f5f7}main{max-width:720px;margin:auto;padding:48px 5vw}.card{background:#fff;border:2px solid #006c60;border-radius:16px;padding:28px}.btn{display:inline-block;background:#ffd166;color:#10283c;padding:13px 22px;border-radius:10px;font-weight:750;text-decoration:none;margin:8px 8px 0 0}</style></head>
+<body><main><div class="card"><h1>No login needed</h1>
+<p><strong>Cyber Smart is free and open for everyone.</strong> There is no student login and no registration gate. Every released episode and lab is open; one new episode opens every Friday at 7:00 PM IST.</p>
+<p>Optional registration on the course page gives you weekly reminder emails and certificate tracking.</p>
+<a class="btn" href="./#contents">▶ Start Episode 1</a>
+<a class="btn" href="./#register">Optional: register for reminders</a>
+</div></main></body></html>

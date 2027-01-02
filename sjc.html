@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Smart for S J C Institute of Technology | Learn and Feel Labs</title>
-<meta name="description" content="Dedicated Cyber Smart registration page for students of S J C Institute of Technology. Free course, hands-on labs, joint certificate.">
+<meta name="description" content="Dedicated Cyber Smart page for students of S J C Institute of Technology. Free and open course, hands-on labs, joint certificate.">
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:#10283c;background:#f2f5f7}
 header{background:#10283c;color:#fff;padding:16px 5vw;display:flex;gap:16px;align-items:center;flex-wrap:wrap}header img{width:54px;height:54px;border-radius:50%;object-fit:cover}header a{color:#ffd166;margin-left:auto;text-decoration:none;font-weight:650}
@@ -21,21 +21,21 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <h1>Cyber Smart for S J C Institute of Technology</h1>
 <p><strong>Master Cybersecurity with AI</strong> — a free, beginner-first course for SJC students: 10 episodes, hands-on browser labs, 27 named tools, no math and no software install. Episodes 2–10 are English only.</p>
 <p><strong>Start:</strong> after semester-end examinations, from <strong>15 February 2027</strong>. <strong>Faculty coordinator:</strong> Udaya Priya S, Assistant Professor, CSE. Expected strength: about 300 students.</p>
-<a class="btn" href="#register">Register free — SJC students</a>
+<a class="btn" href="https://cyber.learnandfeellabs.com/#contents">▶ Start free — SJC students</a>
 <a class="btn" href="https://cyber.learnandfeellabs.com/#contents">See all 10 episodes</a>
 </section>
 <main>
 <h2>How it works for SJC students</h2>
 <div class="grid">
-<div class="card"><b>1 · Register here</b><p>This page is only for S J C Institute of Technology students. Your institute name is pre-filled, so your registration is correctly recorded under SJC.</p></div>
+<div class="card"><b>1 · Start here — no registration needed</b><p>This page is for S J C Institute of Technology students. The course is free and open for everyone. Optional registration below helps your coordinator track SJC students and send weekly reminders.</p></div>
 <div class="card"><b>2 · Learn online</b><p>Watch each episode, follow the actual-screen tool demo, then complete the hands-on lab. Browser tools only.</p></div>
 <div class="card"><b>3 · In-person quiz/exam</b><p>S J C Institute of Technology conducts the official in-person quiz/exam using the question bank provided by Learn and Feel Labs.</p></div>
 <div class="card"><b>4 · Joint certificate</b><p>Successful students receive a joint certificate from S J C Institute of Technology and Learn and Feel Labs. No fee at any stage.</p></div>
 </div>
-<section class="cert"><h2>Joint Certificate</h2><p>Complete all 10 episode labs with 70+ out of 100 in each lab and pass the institute's in-person quiz/exam to earn the joint certificate.</p></section>
-<h2 id="register">Register free — SJC students</h2>
+<section class="cert"><h2>Joint Certificate</h2><p>Complete all 10 episode labs with 70+ out of 100 in each lab and pass the institute's in-person quiz/exam to earn the joint certificate. The course itself is open to everyone; the joint certificate is the institute's added recognition for its students. No fee at any stage.</p></section>
+<h2 id="register">Optional: register for reminders — SJC students</h2>
 <div class="reg">
-<p>One registration covers the full series, labs and joint-certificate eligibility. Registering through your institute collaboration — no subscription step needed.</p>
+<p>Registration is optional and never a gate to learning. It helps your coordinator track SJC participation and lets us email weekly reminders. Your lab results are emailed for tracking when you submit each lab, with S J C Institute of Technology as your college.</p>
 <form id="reg" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="subject" value="Cyber Smart Series Registration — S J C Institute of Technology">
 <input type="hidden" name="access_key" value="a926c061-45c7-43d7-bce3-ea8b596ecc75"><input type="hidden" name="from_name" value="Cyber Smart — Learn and Feel Labs"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
@@ -48,9 +48,9 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <label>Country<input name="country" value="India" required autocomplete="country-name"></label>
 <label>Preferred language<select name="language"><option>English</option></select></label>
 <label><input type="checkbox" required style="width:auto"> I agree to receive course updates by email.</label><br><br>
-<button class="submit" type="submit">Register free</button></form>
-<p class="note" id="done" hidden><strong>✅ You are registered.</strong> Please watch Episode 1 first, then complete its lab. Your coordinator will share the start schedule after examinations.</p>
-<p class="note">Already registered? <a href="login.html">Student login (one-time email link, no password)</a>.</p>
+<button class="submit" type="submit">Register free for reminders</button></form>
+<p class="note" id="done" hidden><strong>✅ Thank you — you are registered for reminders.</strong> Everything is open: watch Episode 1 first, then complete its lab. Your coordinator will share the start schedule after examinations.</p>
+<p class="note">Already registered? Nothing changes — reminders continue and no login is needed.</p>
 </div>
 <h2>Questions</h2>
 <div class="grid">
@@ -62,7 +62,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <footer>S J C Institute of Technology × Learn and Feel Labs · Prof. Parteek Bhatia · <a href="https://cyber.learnandfeellabs.com/">Cyber Smart</a></footer>
 <script>
 (function(){var q=new URLSearchParams(location.search);
-if(q.get('registered')){document.getElementById('done').hidden=false;try{localStorage.setItem('cyber-registered','1')}catch(e){}}
-document.getElementById('reg').addEventListener('submit',function(){try{var f=document.getElementById('reg');localStorage.setItem('cyber-registrant',JSON.stringify({name:(f.elements['name'].value||'').trim(),email:(f.elements['email'].value||'').trim(),college:'S J C Institute of Technology'}));localStorage.setItem('cyber-registered','1')}catch(e){}});
+if(q.get('registered')){document.getElementById('done').hidden=false;try{/* optional registration only */}catch(e){}}
+document.getElementById('reg').addEventListener('submit',function(){try{var f=document.getElementById('reg');localStorage.setItem('cyber-registrant',JSON.stringify({name:(f.elements['name'].value||'').trim(),email:(f.elements['email'].value||'').trim(),college:'S J C Institute of Technology'}));/* optional registration only */}catch(e){}});
 })();
 </script></body></html>

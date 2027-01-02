@@ -1,55 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber Smart — Student Login | Learn and Feel Labs</title>
-<style>body{font-family:system-ui,sans-serif;background:#0b1f3a;color:#eef4ff;margin:0;padding:24px}
-.card{max-width:520px;margin:40px auto;background:#12294d;border-radius:16px;padding:28px}
-input{width:100%;padding:12px;margin:6px 0 14px;border-radius:8px;border:1px solid #35507a;box-sizing:border-box}
-button{background:#f2b705;border:0;padding:13px 20px;border-radius:8px;font-weight:700;cursor:pointer;width:100%}
-a{color:#ffd94d}.note{color:#bcd0ee;font-size:14px}#msg{min-height:22px}</style></head><body>
-<div class="card"><h1>Cyber Smart student login</h1>
-<p>Module 1 is open for everyone as a free preview. Modules 2–10, labs and the final certificate are for registered students.</p>
-<p><strong>No password to remember.</strong> Enter your registered email and we will send you a one-time login link.</p>
-<form id="login"><label>Email<input type="email" id="email" required autocomplete="email"></label>
-<button>Send my login link</button></form><p id="msg" role="status"></p>
-<hr><h2>New student? Register free</h2>
-<form id="register" method="POST" action="https://api.web3forms.com/submit"><input type="hidden" name="subject" value="Cyber Smart Series Registration"><input type="hidden" name="access_key" value="a926c061-45c7-43d7-bce3-ea8b596ecc75"><input type="hidden" name="from_name" value="Cyber Smart — Learn and Feel Labs"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"><input type="hidden" name="redirect" value="https://cyber.learnandfeellabs.com/?registered=1#contents"><label>Full name<input id="name" name="name" required></label>
-<label>Email<input type="email" id="remail" name="email" required></label>
-<label>College / University<input id="college" name="college"></label>
-<label>Country<input id="country" name="country"></label>
-<div id="subscribeBox"><p><strong>Before you register:</strong> please complete both free steps —</p>
-<p>1. <a id="youtubeSubscribeLink" href="https://www.youtube.com/@parteekbhatia?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to Learn and Feel Labs on YouTube</a> <span id="youtubeStepStatus">— not opened yet</span><br>
-2. <a id="whatsappJoinLink" href="https://whatsapp.com/channel/0029VbDxkHm1dAwD9RKAPF1n" target="_blank" rel="noopener">Join our WhatsApp Channel</a> <span id="whatsappStepStatus">— not opened yet</span></p>
-<p class="note" id="subscribeHelp" aria-live="polite">The confirmation box below is locked for now. Open both links above, subscribe/join there, then come back to this page — the box will unlock so you can tick it. Already subscribed and joined? Just open both links once to unlock the box.</p>
-<label><input type="checkbox" id="subscribed" name="subscribed_confirmed" value="yes" disabled style="width:auto"> I have subscribed on YouTube and joined the WhatsApp Channel</label></div>
-<p class="note" id="collegeNote" hidden>Registering through your college collaboration — no subscription step needed.</p>
-<button>Register and send login link</button></form>
-<p class="note">Prof. Parteek Bhatia · Learn and Feel Labs · <a href="./">Course home</a></p></div>
-<script src="auth-config.js"></script><script>
-const API=window.CYBER_API_BASE||'';
-async function post(path,body){const r=await fetch(API+path,{method:'POST',credentials:'include',
-headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
-document.getElementById('msg').textContent=d.message||d.error||'Done.';}
-document.getElementById('login').onsubmit=e=>{e.preventDefault();
-if(!API){document.getElementById('msg').textContent='Login links are being switched on. Please register below with the same email — your registration is safe and will not be lost.';document.getElementById('remail').value=email.value;return;}
-post('/api/login',{email:email.value});};
-const opened={youtube:false,whatsapp:false};
-function updateSubscribeGate(){
- const box=document.getElementById('subscribed'),help=document.getElementById('subscribeHelp');
- document.getElementById('youtubeStepStatus').textContent=opened.youtube?'✓ opened':'— not opened yet';
- document.getElementById('whatsappStepStatus').textContent=opened.whatsapp?'✓ opened':'— not opened yet';
- if(opened.youtube&&opened.whatsapp){box.disabled=false;help.textContent='Both links opened — thank you. Now tick the confirmation box below to finish registering.';}
- else{box.disabled=true;box.checked=false;help.textContent='The confirmation box below is locked for now. Open '+(opened.youtube?'the WhatsApp Channel link':opened.whatsapp?'the YouTube subscribe link':'both links above')+', subscribe/join there, then come back to this page — the box will unlock so you can tick it. Already subscribed and joined? Just open both links once to unlock the box.';}
-}
-document.getElementById('youtubeSubscribeLink').addEventListener('click',()=>{opened.youtube=true;updateSubscribeGate();});
-document.getElementById('whatsappJoinLink').addEventListener('click',()=>{opened.whatsapp=true;updateSubscribeGate();});
-updateSubscribeGate();
-const q=new URLSearchParams(location.search), isCollege=q.get('route')==='college';
-if(isCollege){document.getElementById('subscribeBox').hidden=true;document.getElementById('collegeNote').hidden=false;}
-document.getElementById('register').onsubmit=e=>{e.preventDefault();
-if(!isCollege && !document.getElementById('subscribed').checked){
- updateSubscribeGate();document.getElementById('msg').textContent='Please open both links above, subscribe/join, then tick the unlocked confirmation box.';document.getElementById('subscribeHelp').scrollIntoView({behavior:'smooth',block:'center'});return;}
-if(!API){e.target.submit();return;} // fallback: same Web3Forms registration as course home, nothing lost
-post('/api/register',{name:name.value,email:remail.value,college:college.value,country:country.value,
- subscribedConfirmed:document.getElementById('subscribed').checked,
- route:isCollege?'college':'public',collegeCode:q.get('code')||''});};
-</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Smart — No Login Needed | Learn and Feel Labs</title>
+<style>body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#10283c;background:#f2f5f7}main{max-width:720px;margin:auto;padding:48px 5vw}.card{background:#fff;border:2px solid #006c60;border-radius:16px;padding:28px}.btn{display:inline-block;background:#ffd166;color:#10283c;padding:13px 22px;border-radius:10px;font-weight:750;text-decoration:none;margin:8px 8px 0 0}</style></head>
+<body><main><div class="card"><h1>No login needed</h1>
+<p><strong>Cyber Smart is free and open for everyone.</strong> There is no student login and no registration gate. Every released episode and lab is open; one new episode opens every Friday at 7:00 PM IST.</p>
+<p>Optional registration on the course page gives you weekly reminder emails and certificate tracking.</p>
+<a class="btn" href="./#contents">▶ Start Episode 1</a>
+<a class="btn" href="./#register">Optional: register for reminders</a>
+</div></main></body></html>
