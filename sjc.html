@@ -27,15 +27,15 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <main>
 <h2>How it works for SJC students</h2>
 <div class="grid">
-<div class="card"><b>1 · Start here — no registration needed</b><p>This page is for S J C Institute of Technology students. The course is free and open for everyone. Optional registration below helps your coordinator track SJC students and send weekly reminders.</p></div>
+<div class="card"><b>1 · Start here — register free</b><p>This page is for S J C Institute of Technology students. Learning is open for everyone. Register free below so your lab progress and certificate are recorded and your coordinator can track SJC students. You will also get a weekly reminder when a new episode opens.</p></div>
 <div class="card"><b>2 · Learn online</b><p>Watch each episode, follow the actual-screen tool demo, then complete the hands-on lab. Browser tools only.</p></div>
 <div class="card"><b>3 · In-person quiz/exam</b><p>S J C Institute of Technology conducts the official in-person quiz/exam using the question bank provided by Learn and Feel Labs.</p></div>
 <div class="card"><b>4 · Joint certificate</b><p>Successful students receive a joint certificate from S J C Institute of Technology and Learn and Feel Labs. No fee at any stage.</p></div>
 </div>
 <section class="cert"><h2>Joint Certificate</h2><p>Complete all 10 episode labs with 70+ out of 100 in each lab and pass the institute's in-person quiz/exam to earn the joint certificate. The course itself is open to everyone; the joint certificate is the institute's added recognition for its students. No fee at any stage.</p></section>
-<h2 id="register">Optional: register for reminders — SJC students</h2>
+<h2 id="register">Register free — SJC students</h2>
 <div class="reg">
-<p>Registration is optional and never a gate to learning. It helps your coordinator track SJC participation and lets us email weekly reminders. Your lab results are emailed for tracking when you submit each lab, with S J C Institute of Technology as your college.</p>
+<p>Register free so your lab progress and certificate are recorded and your coordinator can track SJC students. You will also get a weekly reminder when a new episode opens. Learning is open for everyone. Your lab results are emailed for tracking when you submit each lab, with S J C Institute of Technology as your college.</p>
 <form id="reg" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="subject" value="Cyber Smart Series Registration — S J C Institute of Technology">
 <input type="hidden" name="access_key" value="a926c061-45c7-43d7-bce3-ea8b596ecc75"><input type="hidden" name="from_name" value="Cyber Smart — Learn and Feel Labs"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
@@ -48,8 +48,8 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <label>Country<input name="country" value="India" required autocomplete="country-name"></label>
 <label>Preferred language<select name="language"><option>English</option></select></label>
 <label><input type="checkbox" required style="width:auto"> I agree to receive course updates by email.</label><br><br>
-<button class="submit" type="submit">Register free for reminders</button></form>
-<p class="note" id="done" hidden><strong>✅ Thank you — you are registered for reminders.</strong> Everything is open: watch Episode 1 first, then complete its lab. Your coordinator will share the start schedule after examinations.</p>
+<button class="submit" type="submit">Register free</button></form>
+<p class="note" id="done" hidden><strong>✅ Thank you — you are registered.</strong> Your lab progress and certificate will be recorded, and you will get a weekly reminder when a new episode opens. Learning is open for everyone: watch Episode 1 first, then complete its lab. Your coordinator will share the start schedule after examinations.</p>
 <p class="note">Already registered? Nothing changes — reminders continue and no login is needed.</p>
 </div>
 <h2>Questions</h2>
@@ -62,7 +62,7 @@ button.submit{background:#006c60;color:#fff;border:0;padding:14px 24px;border-ra
 <footer>S J C Institute of Technology × Learn and Feel Labs · Prof. Parteek Bhatia · <a href="https://cyber.learnandfeellabs.com/">Cyber Smart</a></footer>
 <script>
 (function(){var q=new URLSearchParams(location.search);
-if(q.get('registered')){document.getElementById('done').hidden=false;try{/* optional registration only */}catch(e){}}
-document.getElementById('reg').addEventListener('submit',function(){try{var f=document.getElementById('reg');localStorage.setItem('cyber-registrant',JSON.stringify({name:(f.elements['name'].value||'').trim(),email:(f.elements['email'].value||'').trim(),college:'S J C Institute of Technology'}));/* optional registration only */}catch(e){}});
+if(q.get('registered')){document.getElementById('done').hidden=false;try{/* registration records progress and certificate */}catch(e){}}
+document.getElementById('reg').addEventListener('submit',function(){try{var f=document.getElementById('reg');localStorage.setItem('cyber-registrant',JSON.stringify({name:(f.elements['name'].value||'').trim(),email:(f.elements['email'].value||'').trim(),college:'S J C Institute of Technology'}));/* registration records progress and certificate */}catch(e){}});
 })();
 </script></body></html>
